@@ -44,6 +44,11 @@ function galleryHref(country?: string, place?: string) {
   return text ? `/gallery?${text}` : "/gallery";
 }
 
+// "Sri Lanka" -> "country-sri-lanka" (in-page link to its section)
+function countryAnchor(country: string) {
+  return `country-${country.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`;
+}
+
 function same(a: string | undefined, b: string) {
   return a?.toLowerCase() == b.toLowerCase();
 }
@@ -59,6 +64,21 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
   const destinations = result.ok ? destinationsOf(result.body) : [];
   const total = result.ok ? result.body.places?.reduce((sum, row) => sum + row.count, 0) : undefined;
 
+  // No filter chosen: show the gallery country by country (cover cards, then a
+  // section per country). A chosen country or place shows all its photos.
+  const showcase = result.ok && !country && !place && destinations.length > 0;
+  const sections = showcase
+    ? await Promise.all(
+        destinations.slice(0, 12).map(async (destination) => {
+          const photos = await apiGetBody<GalleryBody>(
+            `/api/gallery?division=TRAVEL&pageSize=6&country=${encodeURIComponent(destination.country)}`,
+          );
+          return { ...destination, photos: photos.ok ? photos.body.data : [] };
+        }),
+      )
+    : [];
+  const withoutCountry = showcase ? result.body.data.filter((photo) => !photo.country) : [];
+
   return (
     <>
       <PageHero
@@ -72,6 +92,89 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
         <div className="container-page py-14">
           {!result.ok ? (
             <ErrorNote message={result.message} />
+          ) : showcase ? (
+            <>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="eyebrow">Destinations</p>
+                  <h2 className="heading-display mt-1 text-3xl sm:text-4xl">Explore by country</h2>
+                </div>
+                {total ? <p className="text-sm text-slate-500">{total} photos from {destinations.length} {destinations.length == 1 ? "country" : "countries"}</p> : null}
+              </div>
+
+              <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+                {sections.map((section) => (
+                  <li key={section.country}>
+                    <Link
+                      href={`#${countryAnchor(section.country)}`}
+                      className="group relative block aspect-4/5 overflow-hidden rounded-3xl bg-navy-900 shadow-[0_24px_48px_-28px_rgba(6,11,26,0.9)] ring-1 ring-black/5"
+                    >
+                      {section.photos[0] ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={section.photos[0].src}
+                          alt=""
+                          loading="lazy"
+                          className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                        />
+                      ) : null}
+                      <span className="absolute inset-0 bg-linear-to-t from-navy-950 via-navy-950/30 to-transparent" aria-hidden="true" />
+                      <span className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+                        <span className="block font-display text-xl font-semibold sm:text-2xl">{section.country}</span>
+                        <span className="mt-1 block text-xs text-white/75">
+                          {section.count || section.photos.length} photo{(section.count || section.photos.length) == 1 ? "" : "s"}
+                          {section.places.length > 0 ? ` · ${section.places.length} place${section.places.length == 1 ? "" : "s"}` : ""}
+                        </span>
+                      </span>
+                      <span className="absolute top-3 right-3 rounded-full bg-white/15 px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide text-white uppercase backdrop-blur transition group-hover:bg-gold-500 group-hover:text-navy-950">
+                        View
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              {sections.map((section) => (
+                <section key={section.country} id={countryAnchor(section.country)} className="mt-16 scroll-mt-28">
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-navy-100 pb-4">
+                    <div className="min-w-0">
+                      <p className="eyebrow">{section.count || section.photos.length} photos</p>
+                      <h2 className="heading-display mt-1 text-3xl">{section.country}</h2>
+                      {section.places.length > 0 ? (
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {section.places.map((item) => (
+                            <li key={item.name}>
+                              <Link
+                                href={galleryHref(section.country, item.name)}
+                                className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-medium text-navy-900 ring-1 ring-navy-100 transition hover:bg-navy-900 hover:text-gold-400"
+                              >
+                                {item.name}
+                                <span className="opacity-60">{item.count}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                    </div>
+                    <Link href={galleryHref(section.country)} className="btn-navy btn-sm shrink-0">
+                      View all {section.country} photos →
+                    </Link>
+                  </div>
+                  <div className="mt-6">
+                    <PhotoGallery photos={section.photos} layout="mosaic" />
+                  </div>
+                </section>
+              ))}
+
+              {withoutCountry.length > 0 ? (
+                <section className="mt-16">
+                  <h2 className="heading-display border-b border-navy-100 pb-4 text-3xl">More moments</h2>
+                  <div className="mt-6">
+                    <PhotoGallery photos={withoutCountry} layout="masonry" />
+                  </div>
+                </section>
+              ) : null}
+            </>
           ) : (
             <div className={destinations.length > 0 ? "grid gap-8 lg:grid-cols-[260px_1fr]" : ""}>
               {destinations.length > 0 ? (

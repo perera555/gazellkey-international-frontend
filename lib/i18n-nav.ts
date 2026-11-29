@@ -13,6 +13,7 @@ export type NavWords = {
   gallery: string;
   reviews: string;
   team: string;
+  worldTime: string;
   contact: string;
   signIn: string;
   createAccount: string;
@@ -48,6 +49,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     gallery: "Gallery",
     reviews: "Reviews",
     team: "Our team",
+    worldTime: "World time",
     contact: "Contact",
     signIn: "Sign in",
     createAccount: "Create account",
@@ -81,6 +83,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     gallery: "ගැලරිය",
     reviews: "සමාලෝචන",
     team: "අපගේ කණ්ඩායම",
+    worldTime: "ලෝක වේලාව",
     contact: "සම්බන්ධ වන්න",
     signIn: "ඇතුල් වන්න",
     createAccount: "ගිණුමක් සාදන්න",
@@ -114,6 +117,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     gallery: "படத்தொகுப்பு",
     reviews: "மதிப்புரைகள்",
     team: "எங்கள் குழு",
+    worldTime: "உலக நேரம்",
     contact: "தொடர்பு",
     signIn: "உள்நுழைக",
     createAccount: "கணக்கை உருவாக்கவும்",
@@ -147,6 +151,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     gallery: "Galería",
     reviews: "Opiniones",
     team: "Nuestro equipo",
+    worldTime: "Hora mundial",
     contact: "Contacto",
     signIn: "Iniciar sesión",
     createAccount: "Crear cuenta",

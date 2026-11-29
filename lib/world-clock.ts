@@ -37,7 +37,17 @@ export const WORLD_CITIES: WorldCity[] = [
   { city: "New York", country: "United States", code: "US", timeZone: "America/New_York", lat: 40.71, lon: -74.01, label: { dx: 10, dy: 4, anchor: "start" } },
 ];
 
-export type CityWeather = { temperature: number; code: number; isDay: boolean };
+export type CityWeather = {
+  temperature: number;
+  code: number; // WMO weather code
+  isDay: boolean;
+  feelsLike: number;
+  humidity: number; // %
+  wind: number; // km/h
+  high: number | null; // today
+  low: number | null;
+  rainChance: number | null; // today, %
+};
 
 export type WorldClockData = {
   width: number;
@@ -74,16 +84,43 @@ async function currentWeather(): Promise<(CityWeather | null)[]> {
   const longitude = WORLD_CITIES.map((city) => city.lon).join(",");
   try {
     const response = await fetch(
-      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code,is_day&timezone=auto`,
+      `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
+        "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=auto",
       { next: { revalidate: 900 }, signal: AbortSignal.timeout(5000) },
     );
     if (!response.ok) {
       return WORLD_CITIES.map(() => null);
     }
-    const body = (await response.json()) as { current?: { temperature_2m: number; weather_code: number; is_day: number } }[];
+    type Answer = {
+      current?: {
+        temperature_2m: number;
+        apparent_temperature: number;
+        relative_humidity_2m: number;
+        wind_speed_10m: number;
+        weather_code: number;
+        is_day: number;
+      };
+      daily?: { temperature_2m_max?: (number | null)[]; temperature_2m_min?: (number | null)[]; precipitation_probability_max?: (number | null)[] };
+    };
+    const body = (await response.json()) as Answer[];
+    const round = (value: number | null | undefined) => (value == null ? null : Math.round(value));
     return WORLD_CITIES.map((_, index) => {
-      const current = body[index]?.current;
-      return current ? { temperature: Math.round(current.temperature_2m), code: current.weather_code, isDay: current.is_day == 1 } : null;
+      const { current, daily } = body[index] ?? {};
+      if (!current) {
+        return null;
+      }
+      return {
+        temperature: Math.round(current.temperature_2m),
+        code: current.weather_code,
+        isDay: current.is_day == 1,
+        feelsLike: Math.round(current.apparent_temperature),
+        humidity: Math.round(current.relative_humidity_2m),
+        wind: Math.round(current.wind_speed_10m),
+        high: round(daily?.temperature_2m_max?.[0]),
+        low: round(daily?.temperature_2m_min?.[0]),
+        rainChance: round(daily?.precipitation_probability_max?.[0]),
+      };
     });
   } catch {
     return WORLD_CITIES.map(() => null);

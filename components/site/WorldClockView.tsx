@@ -1,32 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { describeWeather, partsIn } from "@/lib/weather-format";
 import type { WorldClockData } from "@/lib/world-clock";
-
-// WMO weather codes (Open-Meteo) -> picture and words
-function describeWeather(code: number, isDay: boolean) {
-  if (code == 0) return { icon: isDay ? "☀️" : "🌙", text: "Clear" };
-  if (code == 1) return { icon: isDay ? "🌤️" : "🌙", text: "Mainly clear" };
-  if (code == 2) return { icon: "⛅", text: "Partly cloudy" };
-  if (code == 3) return { icon: "☁️", text: "Cloudy" };
-  if (code == 45 || code == 48) return { icon: "🌫️", text: "Fog" };
-  if (code >= 51 && code <= 57) return { icon: "🌦️", text: "Drizzle" };
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { icon: "🌧️", text: "Rain" };
-  if ((code >= 71 && code <= 77) || code == 85 || code == 86) return { icon: "❄️", text: "Snow" };
-  if (code >= 95) return { icon: "⛈️", text: "Thunderstorm" };
-  return { icon: "🌡️", text: "" };
-}
-
-function partsIn(timeZone: string, now: Date) {
-  const time = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
-  const date = new Intl.DateTimeFormat("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(now);
-  const offset =
-    new Intl.DateTimeFormat("en-GB", { timeZone, timeZoneName: "shortOffset" })
-      .formatToParts(now)
-      .find((part) => part.type == "timeZoneName")?.value ?? "";
-  const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone, hour: "numeric", hour12: false }).format(now));
-  return { time, date, offset, isDayHour: hour >= 6 && hour < 18 };
-}
 
 // The map with a dot per city, and a tile per city with its local time,
 // date and current weather. Times tick in the visitor's browser.
@@ -47,6 +24,9 @@ export default function WorldClockView({ data, title, text }: { data: WorldClock
         <div>
           <h2 id="world-clock-title" className="text-lg font-semibold text-navy-950">{title}</h2>
           <p className="text-sm text-slate-600">{text}</p>
+          <Link href="/world-time" className="mt-1 inline-block text-sm font-medium text-gold-600 hover:underline">
+            Open the full world time & weather page →
+          </Link>
         </div>
         {hq ? (
           <div className="text-right">
