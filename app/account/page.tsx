@@ -2,6 +2,7 @@ import Link from "next/link";
 import AccountTable, { AccountHeading } from "@/components/account/AccountTable";
 import ErrorNote from "@/components/site/ErrorNote";
 import StatusBadge from "@/components/site/StatusBadge";
+import WorldClock from "@/components/site/WorldClock";
 import { apiGetMine } from "@/lib/api";
 import { DIVISIONS } from "@/lib/divisions";
 import { formatDate, formatMoney, formatOfficeClock, formatOfficeDay, modeLabel } from "@/lib/format";
@@ -40,6 +41,10 @@ export default async function AccountOverviewPage() {
         <Stat label="Quotes awaiting your reply" value={awaitingReply.length} href="/account/quotations" highlight={awaitingReply.length > 0} />
         <Stat label="Active orders & bookings" value={activeOrders.length} href="/account/orders" />
         <Stat label="Upcoming appointments" value={upcoming.length} href="/account/appointments" />
+      </div>
+
+      <div className="mt-8">
+        <WorldClock />
       </div>
 
       {next ? (
