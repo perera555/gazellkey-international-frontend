@@ -15,7 +15,13 @@ export const metadata: Metadata = {
 };
 
 type PlaceCount = { country: string | null; place: string | null; count: number };
-type GalleryBody = { data: GalleryPhoto[]; countries: string[]; places?: PlaceCount[]; pagination: PageInfo };
+type GalleryBody = {
+  data: GalleryPhoto[];
+  countries: string[];
+  places?: PlaceCount[];
+  years?: { year: number; count: number }[];
+  pagination: PageInfo;
+};
 type Destination = { country: string; count: number; places: { name: string; count: number }[] };
 
 // Country -> places tree for the side list. Older APIs send only "countries".
@@ -36,12 +42,50 @@ function destinationsOf(body: GalleryBody): Destination[] {
   return [...byCountry.values()];
 }
 
-function galleryHref(country?: string, place?: string) {
+function galleryHref(country?: string, place?: string, year?: string) {
   const query = new URLSearchParams();
   if (country) query.set("country", country);
   if (place) query.set("place", place);
+  if (year) query.set("year", year);
   const text = query.toString();
   return text ? `/gallery?${text}` : "/gallery";
+}
+
+// "All years · 2024 · 2023" buttons (for the whole gallery or one country)
+function YearButtons({
+  years,
+  active,
+  country,
+  place,
+}: {
+  years: { year: number; count: number }[];
+  active?: string;
+  country?: string;
+  place?: string;
+}) {
+  if (years.length == 0) return null;
+  const chip = (selected: boolean) =>
+    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-semibold transition ${
+      selected ? "bg-navy-900 text-gold-400" : "bg-white text-navy-900 ring-1 ring-navy-100 hover:bg-navy-50"
+    }`;
+  return (
+    <nav aria-label="Filter by year" className="flex flex-wrap items-center gap-2">
+      <span className="mr-1 text-xs font-semibold tracking-wide text-slate-500 uppercase">Year</span>
+      <Link href={galleryHref(country, place)} className={chip(!active)} aria-current={!active ? "page" : undefined}>
+        All years
+      </Link>
+      {years.map((row) => (
+        <Link
+          key={row.year}
+          href={galleryHref(country, place, String(row.year))}
+          className={chip(active == String(row.year))}
+          aria-current={active == String(row.year) ? "page" : undefined}
+        >
+          {row.year} <span className="text-xs opacity-60">{row.count}</span>
+        </Link>
+      ))}
+    </nav>
+  );
 }
 
 // "Sri Lanka" -> "country-sri-lanka" (in-page link to its section)
@@ -58,15 +102,17 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
   const params = await searchParams;
   const country = param(params.country);
   const place = param(params.place);
+  const year = param(params.year);
   const result = await apiGetBody<GalleryBody>(
-    `/api/gallery${toQuery(params, ["country", "place", "pageNumber"], { division: "TRAVEL", pageSize: "30" })}`,
+    `/api/gallery${toQuery(params, ["country", "place", "year", "pageNumber"], { division: "TRAVEL", pageSize: "30" })}`,
   );
   const destinations = result.ok ? destinationsOf(result.body) : [];
   const total = result.ok ? result.body.places?.reduce((sum, row) => sum + row.count, 0) : undefined;
+  const years = result.ok ? (result.body.years ?? []) : [];
 
   // No filter chosen: show the gallery country by country (cover cards, then a
-  // section per country). A chosen country or place shows all its photos.
-  const showcase = result.ok && !country && !place && destinations.length > 0;
+  // section per country). A chosen country, place or year shows all its photos.
+  const showcase = result.ok && !country && !place && !year && destinations.length > 0;
   const sections = showcase
     ? await Promise.all(
         destinations.slice(0, 12).map(async (destination) => {
@@ -100,6 +146,9 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
                   <h2 className="heading-display mt-1 text-3xl sm:text-4xl">Explore by country</h2>
                 </div>
                 {total ? <p className="text-sm text-slate-500">{total} photos from {destinations.length} {destinations.length == 1 ? "country" : "countries"}</p> : null}
+              </div>
+              <div className="mt-5">
+                <YearButtons years={years} />
               </div>
 
               <ul className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
@@ -220,10 +269,11 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
               ) : null}
 
               <div className="min-w-0">
-                {country || place ? (
+                {country || place || year ? (
                   <div className="mb-6 flex flex-wrap items-center gap-3">
                     <h2 className="text-xl font-bold tracking-tight text-navy-950">
-                      {[place, country].filter(Boolean).join(", ")}
+                      {[place, country].filter(Boolean).join(", ") || "All countries"}
+                      {year ? ` · ${year}` : ""}
                     </h2>
                     <span className="text-sm text-slate-500">
                       {result.body.pagination.totalCount} photo{result.body.pagination.totalCount == 1 ? "" : "s"}
@@ -231,6 +281,11 @@ export default async function GalleryPage({ searchParams }: PageProps<"/gallery"
                     <Link href="/gallery" className="text-sm font-medium text-gold-500 hover:text-gold-600">
                       Clear filter ✕
                     </Link>
+                  </div>
+                ) : null}
+                {years.length > 0 ? (
+                  <div className="mb-6">
+                    <YearButtons years={years} active={year} country={country} place={place} />
                   </div>
                 ) : null}
 

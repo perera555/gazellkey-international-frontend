@@ -5,7 +5,7 @@ import { ChangeEvent, FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { shrinkImage } from "@/lib/shrink-image";
-import { MAX_STORY_PHOTOS, MAX_VIDEO_MB } from "@/lib/success-stories";
+import { MAX_STORY_PHOTOS, MAX_VIDEO_MB, STORY_COUNTRIES, VISA_TYPES } from "@/lib/success-stories";
 
 // Customer: share your visa success story - your words, up to 5 photos and a
 // short video (uploaded from the phone, or a YouTube / Facebook link).
@@ -47,7 +47,7 @@ export default function SuccessStoryForm({ defaultName }: { defaultName: string 
     }
     try {
       const body = new FormData();
-      for (const name of ["name", "country", "jobTitle", "story"]) {
+      for (const name of ["name", "country", "visaType", "visaYear", "jobTitle", "story"]) {
         const value = String(form.get(name) ?? "").trim();
         if (value) body.append(name, value);
       }
@@ -119,12 +119,35 @@ export default function SuccessStoryForm({ defaultName }: { defaultName: string 
           <input id="name" name="name" required minLength={2} maxLength={80} defaultValue={defaultName} className="input" />
         </div>
         <div>
-          <label htmlFor="country" className="label">Where did you go? *</label>
-          <input id="country" name="country" required minLength={2} maxLength={80} className="input" placeholder="e.g. Dubai, UAE" />
+          <label htmlFor="country" className="label">Which country? *</label>
+          <input id="country" name="country" list="story-countries" required minLength={2} maxLength={80} className="input" placeholder="Pick or type, e.g. United Arab Emirates" />
+          <datalist id="story-countries">
+            {STORY_COUNTRIES.map((name) => (
+              <option key={name} value={name} />
+            ))}
+          </datalist>
+        </div>
+        <div>
+          <label htmlFor="visaType" className="label">Type of visa</label>
+          <select id="visaType" name="visaType" defaultValue="Work visa" className="input">
+            {VISA_TYPES.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+            <option value="">Other / prefer not to say</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="visaYear" className="label">Year you got the visa</label>
+          <select id="visaYear" name="visaYear" defaultValue={String(new Date().getFullYear())} className="input">
+            {Array.from({ length: 12 }, (_, index) => String(new Date().getFullYear() - index)).map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+            <option value="">Not sure</option>
+          </select>
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="jobTitle" className="label">Your job (optional)</label>
-          <input id="jobTitle" name="jobTitle" maxLength={120} className="input" placeholder="e.g. Hotel housekeeping" />
+          <label htmlFor="jobTitle" className="label">Your job / course (optional)</label>
+          <input id="jobTitle" name="jobTitle" maxLength={120} className="input" placeholder="e.g. Hotel housekeeping, Nursing degree" />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="story" className="label">Your story *</label>

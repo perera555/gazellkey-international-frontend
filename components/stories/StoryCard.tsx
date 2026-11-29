@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { SuccessStory, storyAnchor, youtubeEmbed } from "@/lib/success-stories";
+import { approvedLabel, SuccessStory, storyAnchor, youtubeEmbed } from "@/lib/success-stories";
 
 function initials(name: string) {
   return name
@@ -84,7 +84,8 @@ export default function StoryCard({ story, siteUrl, compact = false }: { story: 
 
       <div className="flex flex-1 flex-col p-5">
         <p className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
-          ✅ Visa approved · {story.country}
+          ✅ {approvedLabel(story.visaType)} · {story.country}
+          {story.visaYear ? ` · ${story.visaYear}` : ""}
         </p>
         <blockquote className="mt-4 flex-1 text-slate-700">
           <span className="font-display text-4xl leading-none text-gold-500" aria-hidden="true">“</span>

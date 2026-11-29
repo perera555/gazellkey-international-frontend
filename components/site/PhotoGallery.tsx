@@ -82,6 +82,11 @@ function Tile({
         className={`w-full transition duration-700 ease-out group-hover:scale-105 ${natural ? "h-auto" : "h-full object-cover"}`}
       />
       <span className="absolute inset-0 bg-linear-to-t from-navy-950/85 via-navy-950/10 to-transparent opacity-80 transition group-hover:opacity-100" />
+      {photo.takenAt ? (
+        <span className="absolute top-3 right-3 rounded-full bg-navy-950/70 px-2.5 py-1 text-xs font-semibold text-gold-400 backdrop-blur">
+          {photo.takenAt.slice(0, 4)}
+        </span>
+      ) : null}
       <span className="absolute inset-x-0 bottom-0 translate-y-1 p-4 transition duration-300 group-hover:translate-y-0">
         {place ? (
           <span className="mb-1 flex items-center gap-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-gold-400 uppercase">
