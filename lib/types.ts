@@ -509,6 +509,7 @@ export interface GalleryPhoto {
   place: string | null;
   country: string | null;
   takenAt: string | null;
+  takenYearOnly?: boolean; // show only the year of takenAt
   src: string; // ready for <img src>
 }
 

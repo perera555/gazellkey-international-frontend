@@ -132,8 +132,11 @@ function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; start: n
   }, [move, onClose]);
 
   const place = placeOf(photo);
+  // only the year known ("2023"), or month and year
   const taken = photo.takenAt
-    ? new Date(photo.takenAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+    ? photo.takenYearOnly
+      ? photo.takenAt.slice(0, 4)
+      : new Date(photo.takenAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
     : null;
 
   return (
