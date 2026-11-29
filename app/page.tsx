@@ -6,6 +6,7 @@ import HomeSpotlight from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
 import ReviewsSection from "@/components/site/ReviewsSection";
+import SuccessStoriesBand from "@/components/stories/SuccessStoriesBand";
 import WorldClockBox from "@/components/site/WorldClockBox";
 import WorldTimeStrip from "@/components/site/WorldTimeStrip";
 import { getWorldClockData } from "@/lib/world-clock";
@@ -101,6 +102,9 @@ export default async function HomePage() {
 
       {/* Every business as 3D tiles */}
       <BusinessShowcase lang={lang} />
+
+      {/* Highlight: customers who got their work visa with us */}
+      <SuccessStoriesBand />
 
       {/* Work visa + fertilizer, why choose us */}
       <HomeSpotlight

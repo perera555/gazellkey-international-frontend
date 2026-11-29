@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/account/orders", label: "Orders & bookings" },
   { href: "/account/rentals", label: "Rentals" },
   { href: "/account/jobs", label: "My work visa" },
+  { href: "/account/success-story", label: "Share success story" },
   { href: "/account/payments", label: "Payments" },
   { href: "/account/travel", label: "Travel & events" },
   { href: "/account/documents", label: "Documents" },

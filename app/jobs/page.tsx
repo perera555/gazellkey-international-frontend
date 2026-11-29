@@ -1,3 +1,4 @@
+import SuccessStoriesBand from "@/components/stories/SuccessStoriesBand";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ApplyJobButton from "@/components/jobs/ApplyJobButton";
@@ -296,6 +297,9 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
           </div>
         </div>
       </section>
+
+      {/* ── Visa success stories (highlight) ── */}
+      <SuccessStoriesBand />
 
       {/* ── Interviews ── */}
       <section className="bg-navy-950 py-16 text-white">
