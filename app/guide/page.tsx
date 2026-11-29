@@ -41,7 +41,7 @@ const SECTIONS: Section[] = [
     steps: [
       <>Click <b>Create account</b> (top right), or go to <Link href="/register">Create an account</Link>.</>,
       <>Enter your name, email, phone (optional) and a password of at least 8 characters - or click <b>Sign up with Google</b> to use your Google account. The <b>eye</b> button in the password box shows what you typed.</>,
-      <>You are signed in straight away. Next time, use <Link href="/login">Sign in</Link> with the same email and password, or <b>Continue with Google</b>.</>,
+      <>You are signed in straight away and see your free <b>Blue membership card</b> (see <a href="#membership">Membership card and points</a>). Next time, use <Link href="/login">Sign in</Link> with the same email and password, or <b>Continue with Google</b>.</>,
       <>Tick <b>Remember me for 30 days</b> on your own phone or computer to stay signed in. Leave it empty on shared computers - you are signed out when the browser closes.</>,
       <>When you are signed in, your photo and a green <b>Online</b> dot appear in the top right. Click it for your account menu and <b>Sign out</b>.</>,
     ],
@@ -63,6 +63,29 @@ const SECTIONS: Section[] = [
       <>On a phone, tap the <b>menu button</b> (three lines, top right) to open the full menu.</>,
       <>Click any item (a tour, a gem, a vehicle ...) to open its page with photos, details, price and an enquiry box.</>,
       <>Have a question? Click the <b>chat bubble</b> at the bottom right of any page to ask our assistant.</>,
+    ],
+  },
+  {
+    id: "world-time",
+    title: "World time & weather",
+    icon: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
+    intro: "See the time and today's weather in the countries we work with and where our customers travel - handy before a trip or a call abroad.",
+    steps: [
+      <>On the <Link href="/">home page</Link>, the band under the search box shows live clocks and temperatures. On a big screen the <b>World clock</b> box at the top right adds a small world map - click <b>Hide</b> to fold it away, and <b>Show</b> to bring it back.</>,
+      <>Open <Link href="/world-time">World time</Link> (in the menu) for the full page: our Colombo office clock, <b>your own time</b>, a climate map and a card for every city.</>,
+      <>Each city is marked <b>Hot</b>, <b>Warm</b>, <b>Mild</b>, <b>Cold</b>, <b>Rainy</b> or <b>Snowy</b>. Click a climate button on the map to show only those cities. The cards also show feels-like, today&apos;s high and low, the chance of rain, humidity and wind.</>,
+    ],
+    tips: ["The weather is updated every 15 minutes. Clocks follow each city's own time, including summer time."],
+  },
+  {
+    id: "gallery-team",
+    title: "Gallery and our team",
+    icon: "M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15 9.5a1.5 1.5 0 1 0 0-.01",
+    intro: "Photos from our trips, and the people behind Gazellekey.",
+    steps: [
+      <>The <Link href="/gallery">Gallery</Link> starts with <b>Explore by country</b>: click a country card to jump to its photos, a <b>place</b> button (e.g. Angkor Wat) to see only that place, or <b>View all</b>. Click a photo to see it full screen; use the arrows or swipe for the next one.</>,
+      <>The home page shows the newest photos with a button for every country.</>,
+      <><Link href="/team">Our team</Link> shows our directors, shareholders, managers and team with their photo, position, department and email - managers also with a phone number.</>,
     ],
   },
   {
@@ -247,6 +270,21 @@ const SECTIONS: Section[] = [
       <>Tickets, itineraries, invoices and certificates we send you appear in the same list - click <b>Download</b>.</>,
     ],
     tips: ["Only you and our team can see your documents. Passport copies are restricted to authorised staff."],
+  },
+  {
+    id: "membership",
+    title: "Membership card and points",
+    icon: "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4",
+    needsAccount: true,
+    intro: "Every account gets a free Gazellekey membership card in your name. Earn points each time you use our services.",
+    steps: [
+      <>Open <Link href="/account/membership">My account → Membership card</Link>. Your card shows your <b>name</b>, <b>photo</b>, <b>membership number</b> (e.g. GKM-2026-00032), card level and points.</>,
+      <>You <b>earn points automatically</b> when a payment is confirmed: 1 point for every US$ 1 (or LKR 300) - shop and fertilizer orders, flight tickets, tours, events, rentals and all our other services.</>,
+      <>Your card moves up as you earn: <b>Blue</b> (when you join) · <b>Bronze</b> 250 · <b>Silver</b> 1,000 · <b>Gold</b> 2,500 · <b>Platinum</b> 5,000 points earned. The bar shows how many points you need for the next card.</>,
+      <>To use your points for a discount or reward, ask our team and quote your membership number. The <b>points history</b> lists everything you earned and used.</>,
+      <>Add your photo to the card with <b>Add your photo to the card</b> (it opens Settings).</>,
+    ],
+    tips: ["Using points never lowers your card level. A refund takes back the points that payment earned."],
   },
   {
     id: "reviews",
