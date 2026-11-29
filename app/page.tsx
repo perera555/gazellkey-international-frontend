@@ -6,6 +6,7 @@ import HomeSpotlight from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
 import ReviewsSection from "@/components/site/ReviewsSection";
+import WorldClockBox from "@/components/site/WorldClockBox";
 import WorldTimeStrip from "@/components/site/WorldTimeStrip";
 import { getWorldClockData } from "@/lib/world-clock";
 import ItemCard from "@/components/site/ItemCard";
@@ -74,6 +75,10 @@ export default async function HomePage() {
         <div className="grid-floor -z-10" aria-hidden="true" />
 
         <div className="container-page relative pt-20 pb-20 sm:pt-28">
+          {/* small world clock box (wide screens; the strip below covers phones) */}
+          <div className="absolute top-10 right-4 z-10 hidden xl:block">
+            <WorldClockBox data={worldClock} />
+          </div>
           <p className="inline-flex items-center gap-2 rounded-full border border-gold-500/40 bg-gold-500/5 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-gold-400 uppercase">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-400" aria-hidden="true" />
             Gazellekey International
