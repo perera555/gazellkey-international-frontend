@@ -6,6 +6,8 @@ import HomeSpotlight from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
 import ReviewsSection from "@/components/site/ReviewsSection";
+import WorldTimeStrip from "@/components/site/WorldTimeStrip";
+import { getWorldClockData } from "@/lib/world-clock";
 import ItemCard from "@/components/site/ItemCard";
 import PhotoTile from "@/components/site/PhotoTile";
 import { apiGet } from "@/lib/api";
@@ -42,9 +44,10 @@ export default async function HomePage() {
     apiGet<TravelPlaces>("/api/travel/places"), // country -> place lists for the search
   ]);
   // live numbers for the spotlight band
-  const [openJobs, fertilizer] = await Promise.all([
+  const [openJobs, fertilizer, worldClock] = await Promise.all([
     apiGet<{ country: string }[]>("/api/jobs/vacancies?view=public&pageSize=100"),
     apiGetBody<{ data: { price: number; currency: string }[] }>("/api/shop/catalogue?category=Fertilizer&sort=price-asc&pageSize=1"),
+    getWorldClockData(), // live clocks + weather band under the hero
   ]);
   const jobList = openJobs.ok ? openJobs.data : [];
   const fertilizerPrice = fertilizer.ok ? (fertilizer.body.data[0] ?? null) : null;
@@ -87,6 +90,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Live world clocks and weather (full page: /world-time) */}
+      <WorldTimeStrip data={worldClock} />
 
       {/* Every business as 3D tiles */}
       <BusinessShowcase lang={lang} />
