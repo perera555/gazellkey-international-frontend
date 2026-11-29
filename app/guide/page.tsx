@@ -272,6 +272,20 @@ const SECTIONS: Section[] = [
     tips: ["Only you and our team can see your documents. Passport copies are restricted to authorised staff."],
   },
   {
+    id: "success-story",
+    title: "Share your visa success story",
+    icon: "M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",
+    needsAccount: true,
+    intro: "Got your work visa with Gazellekey? Your story helps other people trust us and follow your path.",
+    steps: [
+      <>Open <Link href="/account/success-story">My account → Share success story</Link>.</>,
+      <>Write where you went, your job and your story in your own words - how we helped you.</>,
+      <>Add up to <b>5 photos</b> and, if you like, a <b>short video</b>: upload it from your phone (up to 60 MB, about 1-2 minutes) or paste a YouTube / Facebook link.</>,
+      <>Tick that we may show your story, then <b>Send my success story</b>. Our team checks it and publishes it on <Link href="/success-stories">Success stories</Link>; the list on the page shows when it is live.</>,
+      <>Share your published story with family and friends using the <b>WhatsApp</b>, <b>Facebook</b> or <b>Copy link</b> buttons.</>,
+    ],
+  },
+  {
     id: "membership",
     title: "Membership card and points",
     icon: "M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18M7 15h4",
