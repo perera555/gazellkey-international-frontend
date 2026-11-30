@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BusinessShowcase from "@/components/site/BusinessShowcase";
 import GallerySection from "@/components/site/GallerySection";
+import StaffTripsBand from "@/components/site/StaffTripsBand";
 import HomeSpotlight from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
@@ -152,6 +153,9 @@ export default async function HomePage() {
 
       {/* Moments from our trips (moving gallery) */}
       <GallerySection />
+
+      {/* Staff trips abroad + director's visits (/staff-trips) */}
+      <StaffTripsBand lang={lang} />
 
       {/* Gems */}
       <section className="reveal relative overflow-hidden bg-linear-to-br from-navy-900 to-navy-950 py-24 text-white">
