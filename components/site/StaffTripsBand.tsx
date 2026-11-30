@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GalleryMover from "@/components/site/GalleryMover";
 import { apiGetBody } from "@/lib/api";
 import { Lang } from "@/lib/i18n";
 import { GalleryPhoto } from "@/lib/types";
@@ -33,7 +34,7 @@ const COPY: Record<Lang, { eyebrow: string; title: string; text: string; button:
 };
 
 export default async function StaffTripsBand({ lang }: { lang: Lang }) {
-  const result = await apiGetBody<{ data: GalleryPhoto[] }>("/api/gallery?division=TRAVEL&album=STAFF_TRIP,COMPANY_VISIT&pageSize=4");
+  const result = await apiGetBody<{ data: GalleryPhoto[] }>("/api/gallery?division=TRAVEL&album=STAFF_TRIP,COMPANY_VISIT&pageSize=40");
   const photos = result.ok ? result.body.data : [];
   if (photos.length == 0) {
     return null;
@@ -43,21 +44,20 @@ export default async function StaffTripsBand({ lang }: { lang: Lang }) {
   return (
     <section className="reveal relative overflow-hidden bg-linear-to-br from-navy-900 to-navy-950 py-20 text-white">
       <div className="grid-floor opacity-60" aria-hidden="true" />
-      <div className="container-page relative grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
-        <div>
-          <p className="eyebrow">{c.eyebrow}</p>
-          <h2 className="text-3d mt-2 font-display text-3xl sm:text-5xl">✈️ {c.title}</h2>
-          <p className="mt-4 max-w-xl leading-7 text-white/75">{c.text}</p>
-          <Link href="/staff-trips" className="btn-gold mt-7">{c.button} →</Link>
+      <div className="container-page relative">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="eyebrow">{c.eyebrow}</p>
+            <h2 className="text-3d mt-2 font-display text-3xl sm:text-5xl">✈️ {c.title}</h2>
+            <p className="mt-4 max-w-2xl leading-7 text-white/75">{c.text}</p>
+          </div>
+          <Link href="/staff-trips" className="btn-gold shrink-0">{c.button} →</Link>
         </div>
-        <Link href="/staff-trips" className="stage-3d grid grid-cols-2 gap-3" aria-label={c.button}>
-          {photos.map((photo, index) => (
-            <span key={photo.id} className={`rise block overflow-hidden rounded-2xl ring-1 ring-gold-400/30 shadow-[0_25px_50px_-25px_rgba(0,0,0,0.8)] ${index % 2 == 1 ? "translate-y-6" : ""}`} style={{ animationDelay: `${index * 90}ms` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={photo.src} alt={photo.title} loading="lazy" className="aspect-[4/3] w-full object-cover transition duration-700 hover:scale-105" />
-            </span>
-          ))}
-        </Link>
+
+        {/* the photos glide across; ‹ › move back and forward; click to open */}
+        <div className="mt-8">
+          <GalleryMover photos={photos} countries={[]} allLabel={c.title} />
+        </div>
       </div>
     </section>
   );
