@@ -8,6 +8,7 @@ import HeroSearch from "@/components/site/HeroSearch";
 import ReviewsSection from "@/components/site/ReviewsSection";
 import PersonalitiesBand from "@/components/stories/PersonalitiesBand";
 import SuccessStoriesBand from "@/components/stories/SuccessStoriesBand";
+import TestimonialsBand from "@/components/stories/TestimonialsBand";
 import WorldClockBox from "@/components/site/WorldClockBox";
 import WorldTimeStrip from "@/components/site/WorldTimeStrip";
 import { getWorldClockData } from "@/lib/world-clock";
@@ -109,6 +110,9 @@ export default async function HomePage() {
 
       {/* Highlight: customers who got their work visa with us */}
       <SuccessStoriesBand />
+
+      {/* Complement / Recommendations (testimonials from the old website and newer) */}
+      <TestimonialsBand lang={lang} limit={7} />
 
       {/* Work visa + fertilizer, why choose us */}
       <HomeSpotlight

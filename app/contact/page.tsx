@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import LeadershipSection from "@/components/site/LeadershipSection";
+import ContactLines from "@/components/site/ContactLines";
 import PageHero from "@/components/site/PageHero";
 import SignInGate from "@/components/site/SignInGate";
 import { isDivision } from "@/lib/divisions";
@@ -40,6 +41,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       <section className="bg-linear-to-b from-navy-50 to-ivory-100">
         <div className="container-page grid gap-10 py-16 lg:grid-cols-[1fr_1.6fr]">
           <div className="space-y-6 text-slate-700">
+            {/* hotline, email and office (from the old gazellekey.com website) */}
+            <div className="card-3d p-6">
+              <ContactLines lang={lang} />
+            </div>
             <div>
               <h2 className="heading-display text-2xl">{w.whatNext}</h2>
               <ol className="mt-6 space-y-5">

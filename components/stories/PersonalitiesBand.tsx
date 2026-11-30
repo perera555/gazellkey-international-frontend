@@ -87,6 +87,15 @@ export default async function PersonalitiesBand({ lang, showAllLink = true }: { 
                         <p className="text-sm text-gold-400">{details}</p>
                       </div>
                     </div>
+                    {/* more photos from the same day */}
+                    {person.photos.length > 1 ? (
+                      <div className="grid grid-cols-4 gap-2 px-6 pt-5">
+                        {person.photos.slice(1, 5).map((photo) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={photo} src={photo} alt={person.name} loading="lazy" className="aspect-square w-full rounded-xl object-cover ring-1 ring-gold-400/40" />
+                        ))}
+                      </div>
+                    ) : null}
                     {person.quote ? (
                       <blockquote className="flex-1 px-6 py-6">
                         <p className="text-lg leading-7 text-white/90 italic">
@@ -95,6 +104,8 @@ export default async function PersonalitiesBand({ lang, showAllLink = true }: { 
                           <span className="ml-1 font-serif text-3xl leading-none text-gold-400">&rdquo;</span>
                         </p>
                       </blockquote>
+                    ) : person.story ? (
+                      <p className="flex-1 px-6 py-5 text-[0.95rem] leading-7 text-white/80">{person.story}</p>
                     ) : null}
                   </article>
                 </Tilt>

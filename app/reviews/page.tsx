@@ -7,6 +7,8 @@ import PageHero from "@/components/site/PageHero";
 import Pagination from "@/components/site/Pagination";
 import { ReviewCard } from "@/components/site/ReviewsSection";
 import Stars from "@/components/site/Stars";
+import TestimonialsBand from "@/components/stories/TestimonialsBand";
+import { getDictionary } from "@/lib/i18n-server";
 import { apiGetBody, toQuery } from "@/lib/api";
 import { param } from "@/lib/format";
 import { Pagination as PageInfo, Review, ReviewSummary } from "@/lib/types";
@@ -27,6 +29,7 @@ const SORTS = [
 // /reviews?division=TRAVEL&tourId=...&rating=5&sort=highest
 export default async function ReviewsPage({ searchParams }: PageProps<"/reviews">) {
   const params = await searchParams;
+  const { lang } = await getDictionary();
   const keys = ["division", "tourId", "rating", "sort"];
   const result = await apiGetBody<ReviewsBody>(
     `/api/reviews${toQuery(params, [...keys, "pageNumber"], { pageSize: "12" })}`,
@@ -114,6 +117,9 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
           )}
         </div>
       </section>
+
+      {/* Complement / Recommendations: every testimonial */}
+      <TestimonialsBand lang={lang} showAllLink={false} />
     </>
   );
 }

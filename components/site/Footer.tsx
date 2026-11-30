@@ -3,6 +3,7 @@ import { DIVISION_LIST } from "@/lib/divisions";
 import { ADMIN_URL, getSessionUser } from "@/lib/session";
 import Logo from "@/components/site/Logo";
 import SocialIcon from "@/components/site/SocialIcon";
+import ContactLines from "@/components/site/ContactLines";
 import { SOCIAL_LABELS, socialProfiles } from "@/lib/social";
 import { getDictionary } from "@/lib/i18n-server";
 import { PAGE_WORDS } from "@/lib/i18n-pages";
@@ -28,6 +29,9 @@ export default async function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-6">
             {w.about}
           </p>
+          <div className="mt-6 max-w-sm">
+            <ContactLines lang={lang} dark />
+          </div>
           <Link href="/contact" className="btn-gold-outline mt-6">{w.sendEnquiry}</Link>
           {profiles.length > 0 ? (
             <div className="mt-8">

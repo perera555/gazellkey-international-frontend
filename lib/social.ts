@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 // Paste the full link to each Gazellekey page. Leave "" for networks you do
 // not use - they are hidden on the website.
 export const SOCIAL_LINKS = {
-  facebook: "", // e.g. "https://www.facebook.com/gazellekey"
-  instagram: "", // e.g. "https://www.instagram.com/gazellekey"
+  facebook: "https://www.facebook.com/GKTSP", // from the old gazellekey.com website
+  instagram: "https://www.instagram.com/gktsp88/", // from the old gazellekey.com website
   linkedin: "", // e.g. "https://www.linkedin.com/company/gazellekey"
   youtube: "", // e.g. "https://www.youtube.com/@gazellekey"
   tiktok: "", // e.g. "https://www.tiktok.com/@gazellekey"
@@ -21,11 +21,12 @@ export const WHATSAPP_NUMBER = "";
 export const COMPANY = {
   name: "Gazellekey International",
   legalName: "Gazellekey International (Pvt) Ltd",
-  phone: "", // e.g. "+94 11 234 5678"
-  email: "", // e.g. "info@gazellekey.com"
-  streetAddress: "", // e.g. "25 Galle Road"
-  city: "", // e.g. "Colombo 03"
+  phone: "+94 11 753 5950", // 24 x 7 hotline (old gazellekey.com website)
+  email: "info@gazellekey.com",
+  streetAddress: "No: 1566/B Sirimalwatta, Kottawa",
+  city: "Pannipitiya 10230",
   country: "LK",
+  mapUrl: "https://g.page/GKTSP?share", // Google Maps (old gazellekey.com website)
 };
 
 // The public address of this website, used in link previews on Facebook,
