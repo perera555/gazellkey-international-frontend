@@ -48,8 +48,13 @@ export default function StoryCard({ story, siteUrl, compact = false }: { story: 
           loading="lazy"
         />
       ) : story.photos.length > 0 ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={story.photos[photo]} alt={`${story.name} in ${story.country}`} loading="lazy" className="aspect-4/3 w-full object-cover" />
+        // the whole photo (heads are never cut off), on a blurred copy of itself
+        <div className="relative aspect-4/3 w-full overflow-hidden bg-navy-950">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={story.photos[photo]} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={story.photos[photo]} alt={`${story.name} in ${story.country}`} loading="lazy" className="relative h-full w-full object-contain" />
+        </div>
       ) : (
         <div className="grid aspect-4/3 w-full place-items-center bg-linear-to-br from-navy-800 to-navy-950">
           <span className="grid h-24 w-24 place-items-center rounded-full bg-gold-500 font-display text-3xl font-bold text-navy-950">{initials(story.name)}</span>
@@ -75,7 +80,7 @@ export default function StoryCard({ story, siteUrl, compact = false }: { story: 
                 aria-label={`Show photo ${index + 1}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={src} alt="" loading="lazy" className="h-full w-full object-cover object-top" />
               </button>
             ),
           )}

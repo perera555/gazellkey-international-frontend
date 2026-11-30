@@ -74,7 +74,7 @@ export default async function PersonalitiesBand({ lang, showAllLink = true }: { 
                     <div className="relative aspect-[4/5] overflow-hidden">
                       {person.photos[0] ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={person.photos[0]} alt={person.name} loading="lazy" className="h-full w-full object-cover" />
+                        <img src={person.photos[0]} alt={person.name} loading="lazy" className="h-full w-full object-cover object-[50%_20%]" />
                       ) : (
                         <div className="grid h-full place-items-center bg-navy-800 text-6xl font-bold text-gold-400">
                           {person.name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2)}
@@ -89,10 +89,12 @@ export default async function PersonalitiesBand({ lang, showAllLink = true }: { 
                     </div>
                     {/* more photos from the same day */}
                     {person.photos.length > 1 ? (
-                      <div className="grid grid-cols-4 gap-2 px-6 pt-5">
-                        {person.photos.slice(1, 5).map((photo) => (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img key={photo} src={photo} alt={person.name} loading="lazy" className="aspect-square w-full rounded-xl object-cover ring-1 ring-gold-400/40" />
+                      <div className={`grid gap-2 px-5 pt-5 ${person.photos.length == 2 ? "grid-cols-1" : person.photos.length == 3 ? "grid-cols-2" : "grid-cols-3"}`}>
+                        {person.photos.slice(1, 4).map((photo) => (
+                          <a key={photo} href={photo} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-2xl ring-1 ring-gold-400/40">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={photo} alt={person.name} loading="lazy" className={`w-full object-cover object-top transition duration-500 hover:scale-105 ${person.photos.length == 2 ? "aspect-[16/10]" : "aspect-[4/3]"}`} />
+                          </a>
                         ))}
                       </div>
                     ) : null}
