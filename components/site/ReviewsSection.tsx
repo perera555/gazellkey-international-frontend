@@ -13,6 +13,7 @@ export default async function ReviewsSection({
   division = "TRAVEL",
   tourId,
   tourTitle,
+  eyebrow = "Reviews",
   heading = "What our travellers say",
   text = "Real reviews from Gazellekey customers.",
   returnTo,
@@ -21,6 +22,7 @@ export default async function ReviewsSection({
   division?: Division;
   tourId?: string;
   tourTitle?: string;
+  eyebrow?: string;
   heading?: string;
   text?: string;
   returnTo: string; // page to come back to after signing in
@@ -42,7 +44,7 @@ export default async function ReviewsSection({
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="eyebrow">Reviews</p>
+            <p className="eyebrow">{eyebrow}</p>
             <h2 className="heading-display mt-2 text-3xl sm:text-4xl">{heading}</h2>
             <p className="mt-3 max-w-2xl text-slate-500">{text}</p>
           </div>
@@ -139,7 +141,7 @@ export default async function ReviewsSection({
               </div>
             </div>
           ) : (
-            <ul className="grid gap-5 md:grid-cols-2">
+            <ul className="columns-1 gap-5 md:columns-2">
               {reviews.map((review) => (
                 <ReviewCard key={review.id} review={review} showTour={!tourId} />
               ))}
@@ -163,30 +165,43 @@ export function ReviewCard({ review, showTour = true }: { review: Review; showTo
     : null;
 
   return (
-    <li className="card group relative flex flex-col p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(11,37,69,0.5)]">
+    <li className="card group relative mb-5 flex break-inside-avoid flex-col p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(11,37,69,0.5)]">
       <QuoteMark className="absolute top-5 right-5 h-9 w-9 text-gold-100 transition group-hover:text-gold-400/40" />
       <Stars rating={review.rating} />
       {review.title ? <h3 className="mt-3 pr-10 font-semibold text-navy-900">{review.title}</h3> : null}
-      <p className="mt-2 line-clamp-6 text-sm leading-6 whitespace-pre-line text-slate-600">{review.body}</p>
+      <p className="mt-2 text-sm leading-6 whitespace-pre-line text-slate-600">{review.body}</p>
       {showTour && review.tour ? (
         <Link href={`/travel/${review.tour.slug}`} className="mt-3 text-xs font-semibold text-navy-700 hover:underline">
           Tour: {review.tour.title}
         </Link>
       ) : null}
       <div className="mt-auto flex items-center gap-3 pt-5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-linear-to-br from-gold-400 to-gold-600 text-sm font-bold text-navy-950 shadow-[0_3px_0_var(--color-gold-600)]">
-          {initials}
-        </span>
+        {review.photo ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={review.photo} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-full object-cover object-top ring-2 ring-gold-400/60" />
+        ) : (
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-linear-to-br from-gold-400 to-gold-600 text-sm font-bold text-navy-950 shadow-[0_3px_0_var(--color-gold-600)]">
+            {initials}
+          </span>
+        )}
         <span className="min-w-0 text-sm">
           <span className="block font-semibold text-navy-900">{review.author}</span>
           <span className="block truncate text-xs text-slate-500">
-            {[review.country, trip ? `Travelled ${trip}` : null].filter(Boolean).join(" · ") ||
-              new Date(review.createdAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
+            {review.source
+              ? sourceLabel(review.source)
+              : [review.country, trip ? `Travelled ${trip}` : null].filter(Boolean).join(" · ") ||
+                new Date(review.createdAt).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}
           </span>
         </span>
       </div>
     </li>
   );
+}
+
+// "Previous website (gazellekey.com)" -> "From our previous website";
+// "Facebook" -> "Shared on Facebook"
+function sourceLabel(source: string) {
+  return /previous website|gazellekey\.com/i.test(source) ? "From our previous website" : `Shared on ${source}`;
 }
 
 function QuoteMark({ className = "" }: { className?: string }) {

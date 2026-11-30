@@ -5,10 +5,9 @@ import GallerySection from "@/components/site/GallerySection";
 import HomeSpotlight from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
-import ReviewsSection from "@/components/site/ReviewsSection";
 import PersonalitiesBand from "@/components/stories/PersonalitiesBand";
 import SuccessStoriesBand from "@/components/stories/SuccessStoriesBand";
-import TestimonialsBand from "@/components/stories/TestimonialsBand";
+import ReviewsBand from "@/components/site/ReviewsBand";
 import WorldClockBox from "@/components/site/WorldClockBox";
 import WorldTimeStrip from "@/components/site/WorldTimeStrip";
 import { getWorldClockData } from "@/lib/world-clock";
@@ -99,20 +98,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Live world clocks and weather (full page: /world-time) */}
-      <WorldTimeStrip data={worldClock} />
-
       {/* Every business as 3D tiles */}
       <BusinessShowcase lang={lang} />
 
       {/* Well-known personalities who got their visa with us */}
       <PersonalitiesBand lang={lang} />
-
-      {/* Highlight: customers who got their work visa with us */}
-      <SuccessStoriesBand />
-
-      {/* Complement / Recommendations (testimonials from the old website and newer) */}
-      <TestimonialsBand lang={lang} limit={7} />
 
       {/* Work visa + fertilizer, why choose us */}
       <HomeSpotlight
@@ -153,6 +143,15 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Highlight: customers who got their work visa with us */}
+      <SuccessStoriesBand />
+
+      {/* Complement / Recommendations: every review, moving (the only reviews section) */}
+      <ReviewsBand lang={lang} />
+
+      {/* Moments from our trips (moving gallery) */}
+      <GallerySection />
 
       {/* Gems */}
       <section className="reveal relative overflow-hidden bg-linear-to-br from-navy-900 to-navy-950 py-24 text-white">
@@ -252,9 +251,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <GallerySection />
-
-      <ReviewsSection returnTo="/" heading={w.reviewsHeading} limit={4} />
+      {/* Live world clocks and weather (full page: /world-time) */}
+      <WorldTimeStrip data={worldClock} />
 
       <section className="relative overflow-hidden bg-linear-to-r from-navy-950 to-navy-900 py-16 text-white">
         <div className="grid-floor opacity-70" aria-hidden="true" />

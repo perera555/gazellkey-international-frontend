@@ -7,8 +7,8 @@ import PageHero from "@/components/site/PageHero";
 import Pagination from "@/components/site/Pagination";
 import { ReviewCard } from "@/components/site/ReviewsSection";
 import Stars from "@/components/site/Stars";
-import TestimonialsBand from "@/components/stories/TestimonialsBand";
 import { getDictionary } from "@/lib/i18n-server";
+import { REVIEW_WORDS } from "@/lib/review-words";
 import { apiGetBody, toQuery } from "@/lib/api";
 import { param } from "@/lib/format";
 import { Pagination as PageInfo, Review, ReviewSummary } from "@/lib/types";
@@ -30,9 +30,10 @@ const SORTS = [
 export default async function ReviewsPage({ searchParams }: PageProps<"/reviews">) {
   const params = await searchParams;
   const { lang } = await getDictionary();
+  const words = REVIEW_WORDS[lang];
   const keys = ["division", "tourId", "rating", "sort"];
   const result = await apiGetBody<ReviewsBody>(
-    `/api/reviews${toQuery(params, [...keys, "pageNumber"], { pageSize: "12" })}`,
+    `/api/reviews${toQuery(params, [...keys, "pageNumber"], { pageSize: "30" })}`,
   );
 
   // link that changes one filter and keeps the others (page back to 1)
@@ -52,9 +53,9 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
   return (
     <>
       <PageHero
-        eyebrow="Reviews"
-        title="What our customers say"
-        text="Every review is written by a signed-in Gazellekey customer."
+        eyebrow={words.eyebrow}
+        title={words.title}
+        text={words.text}
         image="/images/travel-maldives.jpg"
       />
 
@@ -105,7 +106,7 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
                 {result.body.data.length == 0 ? (
                   <EmptyState title="No reviews found" text="Try another star filter." />
                 ) : (
-                  <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  <ul className="columns-1 gap-5 md:columns-2 lg:columns-3">
                     {result.body.data.map((review) => (
                       <ReviewCard key={review.id} review={review} />
                     ))}
@@ -117,9 +118,6 @@ export default async function ReviewsPage({ searchParams }: PageProps<"/reviews"
           )}
         </div>
       </section>
-
-      {/* Complement / Recommendations: every testimonial */}
-      <TestimonialsBand lang={lang} showAllLink={false} />
     </>
   );
 }

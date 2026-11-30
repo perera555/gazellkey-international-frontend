@@ -524,6 +524,8 @@ export interface Review {
   createdAt: string;
   author: string; // "Nimali P."
   country: string | null;
+  photo?: string | null; // reviews staff added from elsewhere can have a photo
+  source?: string | null; // where it was given: "Facebook", "Previous website (gazellekey.com)"
   tour: { id: string; slug: string; title: string } | null;
 }
 

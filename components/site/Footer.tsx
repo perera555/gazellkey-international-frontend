@@ -7,6 +7,7 @@ import ContactLines from "@/components/site/ContactLines";
 import { SOCIAL_LABELS, socialProfiles } from "@/lib/social";
 import { getDictionary } from "@/lib/i18n-server";
 import { PAGE_WORDS } from "@/lib/i18n-pages";
+import { NAV_WORDS } from "@/lib/i18n-nav";
 
 export default async function Footer() {
   const [user, { lang }] = await Promise.all([getSessionUser(), getDictionary()]);
@@ -23,20 +24,16 @@ export default async function Footer() {
         style={{ background: "radial-gradient(circle, #fdb71a, #ee6523 60%, transparent 70%)" }}
         aria-hidden="true"
       />
-      <div className="container-page relative grid gap-10 py-16 md:grid-cols-4">
-        <div className="md:col-span-2">
+      <div className="container-page relative grid gap-x-10 gap-y-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1.2fr_0.9fr_0.9fr]">
+        <div>
           <Logo light />
-          <p className="mt-5 max-w-sm text-sm leading-6">
+          <p className="mt-4 max-w-sm text-sm leading-6">
             {w.about}
           </p>
-          <div className="mt-6 max-w-sm">
-            <ContactLines lang={lang} dark />
-          </div>
-          <Link href="/contact" className="btn-gold-outline mt-6">{w.sendEnquiry}</Link>
           {profiles.length > 0 ? (
-            <div className="mt-8">
-              <h3 className="eyebrow">{w.followUs}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex items-center gap-3">
+              <h3 className="sr-only">{w.followUs}</h3>
+              <ul className="flex flex-wrap gap-2.5">
                 {profiles.map((profile) => (
                   <li key={profile.network}>
                     <a
@@ -54,6 +51,13 @@ export default async function Footer() {
               </ul>
             </div>
           ) : null}
+        </div>
+        <div>
+          <h3 className="eyebrow">{w.contact}</h3>
+          <div className="mt-4">
+            <ContactLines lang={lang} dark />
+          </div>
+          <Link href="/contact" className="btn-gold-outline btn-sm mt-5">{w.sendEnquiry}</Link>
         </div>
         <div>
           <h3 className="eyebrow">{w.divisions}</h3>
@@ -75,6 +79,7 @@ export default async function Footer() {
             <li><Link href="/appointments" className="hover:text-gold-400">{w.bookAppointment}</Link></li>
             <li><Link href="/gallery" className="hover:text-gold-400">{w.gallery}</Link></li>
             <li><Link href="/reviews" className="hover:text-gold-400">{w.reviews}</Link></li>
+            <li><Link href="/staff-trips" className="hover:text-gold-400">{NAV_WORDS[lang].staffTrips}</Link></li>
             <li><Link href="/guide" className="hover:text-gold-400">{w.guide}</Link></li>
             {user ? (
               <li><Link href="/account" className="hover:text-gold-400">{w.myAccount}</Link></li>
