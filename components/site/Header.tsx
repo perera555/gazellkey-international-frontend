@@ -52,15 +52,18 @@ export default async function Header() {
     { href: "/about", label: w.about },
   ];
   const after = [
-    { href: "/success-stories", label: w.successStories },
     { href: "/fertilizer", label: w.fertilizer },
     { href: "/shop", label: w.shop },
-    { href: "/rentals", label: w.rentals },
-    { href: "/gallery", label: w.gallery, wideOnly: true },
-    { href: "/reviews", label: w.reviews, wideOnly: true },
-    { href: "/team", label: w.team, wideOnly: true },
-    { href: "/world-time", label: w.worldTime, wideOnly: true },
     { href: "/contact", label: w.contact },
+  ];
+  // the "More" dropdown: keeps the menu bar short enough to fit laptop screens
+  const more = [
+    { href: "/rentals", label: w.rentals },
+    { href: "/success-stories", label: w.successStories },
+    { href: "/gallery", label: w.gallery },
+    { href: "/reviews", label: w.reviews },
+    { href: "/team", label: w.team },
+    { href: "/world-time", label: w.worldTime },
   ];
   const divisions: NavDivision[] = DIVISION_LIST.map((division) => ({
     href: division.href,
@@ -88,14 +91,14 @@ export default async function Header() {
       <header
         data-compact={lang == "en" ? "false" : "true"}
         className="group/header sticky top-0 z-40 border-b border-white/10 print:hidden bg-navy-950/85 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.8)] backdrop-blur-xl backdrop-saturate-150">
-        <div className="container-wide flex h-20 items-center gap-4 lg:h-24 xl:gap-6">
+        <div className="container-wide flex h-20 items-center gap-4 lg:h-24 min-[1700px]:gap-6">
           {/* Logo on the far left, with room to breathe */}
           <Link href="/" aria-label="Gazellekey home" className="mr-auto shrink-0 py-2 pr-2">
             <Logo light />
           </Link>
 
           <div className="hidden min-w-0 flex-1 justify-center xl:flex group-data-[compact=true]/header:pointer-events-none group-data-[compact=true]/header:invisible group-data-[compact=true]/header:absolute">
-            <NavBar before={before} after={after} divisions={divisions} jobCountries={jobCountries} words={w} />
+            <NavBar before={before} after={after} divisions={divisions} jobCountries={jobCountries} more={more} words={w} />
           </div>
 
           <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
@@ -118,7 +121,7 @@ export default async function Header() {
                 href={ADMIN_URL}
                 aria-label={w.staffPortal}
                 title={w.staffPortal}
-                className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-gold-500/60 hover:text-gold-400 sm:flex"
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:border-gold-500/60 hover:text-gold-400 min-[1500px]:flex"
               >
                 <svg viewBox="0 0 24 24" className="h-4.5 w-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="5" y="11" width="14" height="10" rx="2" />
@@ -155,7 +158,7 @@ export default async function Header() {
               // Browsing is open to everyone; an account is only needed to
               // book, enquire or register for events
               <>
-                <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-white/85 transition hover:text-gold-400 min-[1500px]:inline-flex">
+                <Link href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-white/85 transition hover:text-gold-400 min-[1800px]:inline-flex">
                   {w.signIn}
                 </Link>
                 <Link href="/register" className="btn-gold btn-sm hidden px-5 py-2.5 whitespace-nowrap sm:inline-flex">{w.createAccount}</Link>
@@ -169,6 +172,7 @@ export default async function Header() {
                 ...before,
                 { href: "/jobs", label: w.workVisa },
                 ...after,
+                ...more,
                 { href: "/guide", label: w.help },
                 ...(user == null ? [{ href: "/register", label: w.createAccount }] : []),
               ]} divisions={divisions} accountLink={accountLink} />

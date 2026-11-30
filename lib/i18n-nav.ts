@@ -30,6 +30,7 @@ export type NavWords = {
   jobsComingSoon: string;
   apply: string;
   more: string;
+  moreMenu: string; // the "More" dropdown in the menu bar
   visitorNotice: string;
   or: string;
   register: string;
@@ -67,6 +68,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     jobsComingSoon: "New overseas jobs are coming soon. Send us an enquiry to hear first.",
     apply: "Apply",
     more: "more",
+    moreMenu: "More",
     visitorNotice: "Browse freely. To book an appointment, send an enquiry or register for an event, please",
     or: "or",
     register: "register",
@@ -102,6 +104,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     jobsComingSoon: "නව විදේශ රැකියා ඉක්මනින් එයි. මුලින්ම දැනගැනීමට විමසීමක් එවන්න.",
     apply: "අයදුම් කරන්න",
     more: "තවත්",
+    moreMenu: "තවත්",
     visitorNotice: "නිදහසේ බලන්න. හමුවීමක් වෙන් කිරීමට, විමසීමක් යැවීමට හෝ උත්සවයකට ලියාපදිංචි වීමට, කරුණාකර මුලින්ම",
     or: "හෝ",
     register: "ලියාපදිංචි වන්න",
@@ -137,6 +140,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     jobsComingSoon: "புதிய வெளிநாட்டு வேலைகள் விரைவில் வரும். முதலில் தெரிந்துகொள்ள விசாரணையை அனுப்புங்கள்.",
     apply: "விண்ணப்பிக்கவும்",
     more: "மேலும்",
+    moreMenu: "மேலும்",
     visitorNotice: "சுதந்திரமாகப் பாருங்கள். சந்திப்பை முன்பதிவு செய்ய, விசாரணையை அனுப்ப அல்லது நிகழ்வுக்குப் பதிவு செய்ய, முதலில்",
     or: "அல்லது",
     register: "பதிவு செய்யவும்",
@@ -172,6 +176,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     jobsComingSoon: "Pronto habrá nuevos empleos en el extranjero. Envíanos una consulta para enterarte primero.",
     apply: "Postular",
     more: "más",
+    moreMenu: "Más",
     visitorNotice: "Navega libremente. Para reservar una cita, enviar una consulta o inscribirte en un evento, primero",
     or: "o",
     register: "regístrate",

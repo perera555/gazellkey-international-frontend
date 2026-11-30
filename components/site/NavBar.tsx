@@ -32,7 +32,7 @@ export function isActive(pathname: string, href: string) {
 }
 
 const pill = (active: boolean) =>
-  `rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition 2xl:px-4 ${
+  `rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap transition min-[1700px]:px-3.5 ${
     active ? "bg-white/10 text-gold-400 shadow-[inset_0_1px_0_rgb(255_255_255/0.08)]" : "text-white/75 hover:bg-white/5 hover:text-white"
   }`;
 
@@ -77,7 +77,7 @@ function Dropdown({
       {href ? (
         // the label opens the page; hovering (or the arrow) shows the panel
         <span className={`flex items-center ${pill(active || open)} p-0! pr-1!`} onMouseEnter={() => setOpen(true)}>
-          <Link href={href} aria-current={active ? "page" : undefined} className="py-2 pl-3 2xl:pl-4">
+          <Link href={href} aria-current={active ? "page" : undefined} className="py-2 pl-2.5 min-[1700px]:pl-3.5">
             {label}
           </Link>
           <button type="button" aria-expanded={open} aria-haspopup="true" aria-label={`${label} menu`} onClick={() => setOpen(!open)} className="rounded-full p-1.5">
@@ -119,8 +119,10 @@ export default function NavBar({
   after,
   divisions,
   jobCountries,
+  more,
   words,
 }: {
+  more: NavLink[]; // pages in the "More" dropdown
   before: NavLink[]; // links before "Divisions"
   after: NavLink[]; // links after "Work visa"
   divisions: NavDivision[];
@@ -157,7 +159,7 @@ export default function NavBar({
     const observer = new ResizeObserver(check);
     observer.observe(row);
     return () => observer.disconnect();
-  }, [before, after, words]);
+  }, [before, after, more, words]);
 
   const linkItem = (link: NavLink) => (
     <li key={link.href} className={link.wideOnly ? "hidden min-[1600px]:block" : undefined}>
@@ -169,7 +171,7 @@ export default function NavBar({
 
   return (
     <nav ref={navRef} aria-label="Main">
-      <ul className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/3 p-1.5 2xl:gap-2">
+      <ul className="flex items-center gap-0.5 rounded-full border border-white/10 bg-white/3 p-1 min-[1700px]:gap-1.5">
         {before.map(linkItem)}
         <Dropdown label={words.divisions} active={divisionActive} width="w-160">
                 <ul className="grid grid-cols-2 gap-1 p-3">
@@ -246,6 +248,21 @@ export default function NavBar({
           </div>
         </Dropdown>
         {after.map(linkItem)}
+        <Dropdown label={words.moreMenu} active={more.some((link) => isActive(pathname, link.href))} width="w-60">
+          <ul className="p-2">
+            {more.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive(pathname, link.href) ? "page" : undefined}
+                  className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition hover:bg-navy-50 ${isActive(pathname, link.href) ? "bg-navy-50 text-gold-600" : "text-navy-900"}`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Dropdown>
       </ul>
     </nav>
   );
