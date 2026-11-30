@@ -63,6 +63,7 @@ export default async function Header() {
     { href: "/gallery", label: w.gallery },
     { href: "/reviews", label: w.reviews },
     { href: "/team", label: w.team },
+    { href: "/staff-trips", label: w.staffTrips },
     { href: "/world-time", label: w.worldTime },
   ];
   const divisions: NavDivision[] = DIVISION_LIST.map((division) => ({

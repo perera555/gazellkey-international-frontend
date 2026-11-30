@@ -2,9 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GalleryPhoto } from "@/lib/types";
+import { youtubeEmbed } from "@/lib/success-stories";
 
 function placeOf(photo: GalleryPhoto) {
   return [photo.place, photo.country].filter(Boolean).join(", ");
+}
+
+// a YouTube or Facebook link -> a player we can show; other links -> null
+function videoEmbed(url: string | null | undefined) {
+  if (!url) return null;
+  const youtube = youtubeEmbed(url);
+  if (youtube) return youtube;
+  if (/^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//.test(url)) {
+    return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false`;
+  }
+  return null;
 }
 
 // Trip photos. "mosaic" = one big photo and four small ones (a preview on
@@ -71,7 +83,7 @@ export function Tile({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`Open photo: ${photo.title}`}
+      aria-label={`${photo.videoUrl ? "Play video" : "Open photo"}: ${photo.title}`}
       className={`group relative block w-full overflow-hidden rounded-2xl bg-navy-900 text-left shadow-[0_18px_40px_-24px_rgba(6,11,26,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 ${className}`}
     >
       {/* Photos can come from any host (uploads or links), so a plain <img> */}
@@ -83,6 +95,14 @@ export function Tile({
         className={`w-full transition duration-700 ease-out group-hover:scale-105 ${natural ? "h-auto" : "h-full object-cover"}`}
       />
       <span className="absolute inset-0 bg-linear-to-t from-navy-950/85 via-navy-950/10 to-transparent opacity-80 transition group-hover:opacity-100" />
+      {photo.videoUrl ? (
+        // a video: a play button on the cover photo
+        <span className="absolute inset-0 grid place-items-center" aria-hidden="true">
+          <span className="grid h-16 w-16 place-items-center rounded-full bg-gold-500/90 pl-1 text-2xl text-navy-950 shadow-[0_10px_30px_rgba(0,0,0,0.5)] ring-4 ring-white/30 transition group-hover:scale-110">
+            ▶
+          </span>
+        </span>
+      ) : null}
       {photo.takenAt ? (
         <span className="absolute top-3 right-3 rounded-full bg-navy-950/70 px-2.5 py-1 text-xs font-semibold text-gold-400 backdrop-blur">
           {photo.takenAt.slice(0, 4)}
@@ -138,6 +158,7 @@ export function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; s
   }, [move, onClose]);
 
   const place = placeOf(photo);
+  const video = videoEmbed(photo.videoUrl);
   // only the year known ("2023"), or month and year
   const taken = photo.takenAt
     ? photo.takenYearOnly
@@ -176,14 +197,26 @@ export function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; s
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={photo.id}
-          src={photo.src}
-          alt={photo.title}
-          onClick={(event) => event.stopPropagation()}
-          className="lightbox-in max-h-full max-w-full rounded-xl object-contain shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
-        />
+        {video ? (
+          <iframe
+            key={photo.id}
+            src={video}
+            title={photo.title}
+            onClick={(event) => event.stopPropagation()}
+            className="lightbox-in aspect-video max-h-full w-full max-w-5xl rounded-xl bg-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={photo.id}
+            src={photo.src}
+            alt={photo.title}
+            onClick={(event) => event.stopPropagation()}
+            className="lightbox-in max-h-full max-w-full rounded-xl object-contain shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
+          />
+        )}
         {photos.length > 1 ? (
           <>
             <NavButton side="left" onClick={() => move(-1)} />
@@ -201,6 +234,12 @@ export function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; s
         ) : null}
         <p className="mt-1 font-display text-xl text-white">{photo.title}</p>
         {photo.caption ? <p className="mx-auto mt-1 max-w-2xl text-sm text-white/70">{photo.caption}</p> : null}
+        {photo.videoUrl && !video ? (
+          // a video we cannot play here (e.g. Instagram): open it on its own site
+          <a href={photo.videoUrl} target="_blank" rel="noopener noreferrer" className="btn-gold btn-sm mt-3">
+            ▶ Watch the video
+          </a>
+        ) : null}
 
         {photos.length > 1 ? (
           <div className="mx-auto mt-4 flex max-w-3xl justify-center gap-2 overflow-x-auto pb-1">

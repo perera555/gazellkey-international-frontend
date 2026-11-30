@@ -511,6 +511,8 @@ export interface GalleryPhoto {
   takenAt: string | null;
   takenYearOnly?: boolean; // show only the year of takenAt
   src: string; // ready for <img src>
+  album?: "TRIPS" | "STAFF_TRIP" | "COMPANY_VISIT";
+  videoUrl?: string | null; // YouTube / Facebook video; the photo is its cover
 }
 
 export interface Review {

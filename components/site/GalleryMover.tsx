@@ -16,14 +16,19 @@ export default function GalleryMover({
   photos,
   countries,
   allLabel = "All countries",
+  groupBy = "country",
 }: {
   photos: GalleryPhoto[];
-  countries: [string, number][]; // [country, photo count], most first
+  countries: [string, number][]; // [country (or year), photo count] - the buttons
   allLabel?: string;
+  groupBy?: "country" | "year"; // what the buttons choose
 }) {
   const [country, setCountry] = useState<string | null>(null);
   const [open, setOpen] = useState<number | null>(null);
-  const shown = useMemo(() => (country ? photos.filter((photo) => photo.country == country) : photos), [photos, country]);
+  const shown = useMemo(
+    () => (country ? photos.filter((photo) => (groupBy == "year" ? photo.takenAt?.slice(0, 4) : photo.country) == country) : photos),
+    [photos, country, groupBy],
+  );
 
   // repeat short lists so one copy is always wider than the screen
   const copy = useMemo(() => {
@@ -102,7 +107,7 @@ export default function GalleryMover({
                   active ? "border-gold-400 bg-gold-500 text-navy-950" : "border-white/15 bg-white/5 text-white hover:border-gold-400"
                 }`}
               >
-                <span aria-hidden="true">{name ? "📍" : "🌍"}</span>
+                <span aria-hidden="true">{name ? (groupBy == "year" ? "📅" : "📍") : "🌍"}</span>
                 {name ?? allLabel}
                 <span className="text-xs opacity-60">{count}</span>
               </button>
