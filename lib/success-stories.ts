@@ -14,6 +14,9 @@ export type SuccessStory = {
   status: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   publishedAt: string | null;
   createdAt: string;
+  featured?: boolean; // a well-known personality
+  knownAs?: string | null; // e.g. National cricketer
+  quote?: string | null;
 };
 
 export const MAX_STORY_PHOTOS = 5;

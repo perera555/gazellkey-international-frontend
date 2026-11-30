@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/site/PageHero";
 import Pagination from "@/components/site/Pagination";
+import PersonalitiesBand from "@/components/stories/PersonalitiesBand";
 import StoryCard from "@/components/stories/StoryCard";
+import { getDictionary } from "@/lib/i18n-server";
 import { apiGetBody, toQuery } from "@/lib/api";
 import { SITE_URL } from "@/lib/social";
 import { SuccessStory } from "@/lib/success-stories";
@@ -20,6 +22,7 @@ export default async function SuccessStoriesPage({ searchParams }: PageProps<"/s
     `/api/success-stories${toQuery(params, ["pageNumber"], { pageSize: "12" })}`,
   );
   const stories = result.ok ? result.body.data : [];
+  const { lang } = await getDictionary();
 
   return (
     <>
@@ -29,6 +32,9 @@ export default async function SuccessStoriesPage({ searchParams }: PageProps<"/s
         text="Real people who went to work abroad with our help - in their own words, with their photos and videos."
         image="/images/travel-plane.jpg"
       />
+      {/* well-known personalities first */}
+      <PersonalitiesBand lang={lang} showAllLink={false} />
+
       <section className="bg-linear-to-b from-navy-50 to-ivory-100">
         <div className="container-page py-14">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 rounded-3xl bg-linear-to-r from-emerald-700 to-emerald-900 p-6 text-white sm:flex-row sm:items-center sm:p-8">
