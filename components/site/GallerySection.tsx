@@ -1,5 +1,5 @@
 import Link from "next/link";
-import PhotoGallery from "@/components/site/PhotoGallery";
+import GalleryMover from "@/components/site/GalleryMover";
 import { apiGetBody } from "@/lib/api";
 import { GalleryPhoto } from "@/lib/types";
 
@@ -14,7 +14,7 @@ export default async function GallerySection({
   heading?: string;
   text?: string;
 }) {
-  const result = await apiGetBody<{ data: GalleryPhoto[]; places?: PlaceCount[] }>("/api/gallery?division=TRAVEL&pageSize=10");
+  const result = await apiGetBody<{ data: GalleryPhoto[]; places?: PlaceCount[] }>("/api/gallery?division=TRAVEL&pageSize=60");
   if (!result.ok || result.body.data.length == 0) {
     return null;
   }
@@ -52,25 +52,9 @@ export default async function GallerySection({
           ) : null}
         </div>
 
-        {countryList.length > 0 ? (
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {countryList.map(([country, count]) => (
-              <li key={country}>
-                <Link
-                  href={`/gallery?country=${encodeURIComponent(country)}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium backdrop-blur transition hover:border-gold-400 hover:bg-gold-500 hover:text-navy-950"
-                >
-                  <span aria-hidden="true">📍</span>
-                  {country}
-                  <span className="text-xs opacity-60">{count}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
+        {/* country buttons + the moving strip with back / forward buttons */}
         <div className="mt-8">
-          <PhotoGallery photos={result.body.data} layout="mosaic" />
+          <GalleryMover photos={result.body.data} countries={countryList} />
         </div>
 
         <div className="mt-8 text-center">

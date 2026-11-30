@@ -342,6 +342,30 @@ a.card-3d:hover,
   background: radial-gradient(circle, rgb(212 166 74 / 0.16), transparent 65%);
 }
 
+/* Moving photo strip (gallery band, GalleryMover): tilted in 3D, faded at the edges */
+.marquee-stage {
+  perspective: 1400px;
+}
+.marquee-row {
+  transform: rotateX(8deg) rotateZ(-1.5deg);
+  mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent);
+}
+.marquee-item {
+  height: 14rem;
+  width: 20rem;
+  flex: none;
+  transition: transform 0.4s ease;
+}
+.marquee-item:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+@media (min-width: 768px) {
+  .marquee-item {
+    height: 17rem;
+    width: 25rem;
+  }
+}
+
 /* Sections rise into place as they scroll into view (where supported) */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

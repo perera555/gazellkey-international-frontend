@@ -9,6 +9,7 @@ function placeOf(photo: GalleryPhoto) {
 
 // Trip photos. "mosaic" = one big photo and four small ones (a preview on
 // the Travel page); "masonry" = every photo in flowing columns (/gallery).
+// GalleryMover.tsx reuses Tile and Lightbox for the moving home-page strip.
 // Clicking a photo opens a full-screen viewer: arrows / swipe to move, Esc to close.
 export default function PhotoGallery({
   photos,
@@ -50,7 +51,7 @@ export default function PhotoGallery({
   );
 }
 
-function Tile({
+export function Tile({
   photo,
   onOpen,
   className = "",
@@ -109,7 +110,7 @@ function Tile({
   );
 }
 
-function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; start: number; onClose: () => void }) {
+export function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; start: number; onClose: () => void }) {
   const [index, setIndex] = useState(start);
   const touchX = useRef<number | null>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
