@@ -3,6 +3,7 @@ import Link from "next/link";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import LeadershipSection from "@/components/site/LeadershipSection";
 import ContactLines from "@/components/site/ContactLines";
+import OfficeMap from "@/components/site/OfficeMap";
 import PageHero from "@/components/site/PageHero";
 import SignInGate from "@/components/site/SignInGate";
 import { isDivision } from "@/lib/divisions";
@@ -92,6 +93,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               />
             )}
           </div>
+        </div>
+
+        {/* Google map of the office + directions */}
+        <div className="container-page pb-16">
+          <OfficeMap lang={lang} />
         </div>
       </section>
 

@@ -42,20 +42,18 @@ export default async function StaffTripsBand({ lang }: { lang: Lang }) {
   const c = COPY[lang];
 
   return (
-    <section className="reveal relative overflow-hidden bg-linear-to-br from-navy-900 to-navy-950 py-20 text-white">
+    <section className="reveal relative overflow-hidden bg-linear-to-br from-navy-900 to-navy-950 py-12 text-white">
       <div className="grid-floor opacity-60" aria-hidden="true" />
-      <div className="container-page relative">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">{c.eyebrow}</p>
-            <h2 className="text-3d mt-2 font-display text-3xl sm:text-5xl">✈️ {c.title}</h2>
-            <p className="mt-4 max-w-2xl leading-7 text-white/75">{c.text}</p>
-          </div>
-          <Link href="/staff-trips" className="btn-gold shrink-0">{c.button} →</Link>
+      <div className="container-page relative grid items-center gap-8 lg:grid-cols-[22rem_1fr]">
+        <div>
+          <p className="eyebrow">{c.eyebrow}</p>
+          <h2 className="text-3d mt-2 font-display text-2xl sm:text-3xl">✈️ {c.title}</h2>
+          <p className="mt-3 text-sm leading-6 text-white/75">{c.text}</p>
+          <Link href="/staff-trips" className="btn-gold btn-sm mt-5">{c.button} →</Link>
         </div>
 
-        {/* the photos glide across; ‹ › move back and forward; click to open */}
-        <div className="mt-8">
+        {/* small photos glide across; ‹ › move back and forward; click to open */}
+        <div className="mover-compact min-w-0">
           <GalleryMover photos={photos} countries={[]} allLabel={c.title} />
         </div>
       </div>

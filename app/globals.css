@@ -365,6 +365,17 @@ a.card-3d:hover,
     width: 25rem;
   }
 }
+/* a smaller moving strip (home page staff trips) */
+.mover-compact .marquee-item {
+  height: 9.5rem;
+  width: 13rem;
+}
+@media (min-width: 768px) {
+  .mover-compact .marquee-item {
+    height: 11rem;
+    width: 15.5rem;
+  }
+}
 
 /* Sections rise into place as they scroll into view (where supported) */
 @media (prefers-reduced-motion: no-preference) {
