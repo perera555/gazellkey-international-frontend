@@ -111,16 +111,45 @@ const WHY_ICONS = [
   "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",
 ];
 
+// "Why Gazellekey" alone, for one half of a two-column row on the home page
+// (beside "What we do"): heading on the left, the four reasons in two columns
+export function WhyGazellekey({ lang }: { lang: Lang }) {
+  const c = COPY[lang];
+  return (
+    <div>
+      <p className="eyebrow">{c.whyEyebrow}</p>
+      <h2 className="heading-display mt-3 text-3xl sm:text-4xl">{c.whyTitle}</h2>
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        {c.why.map(([title, text], index) => (
+          <li key={title} className="card-3d hoverable rise p-5" style={{ animationDelay: `${index * 80}ms` }}>
+            <span className="icon-3d h-11 w-11" style={{ ["--tone" as string]: ["#0b1530", "#b88a2e", "#1e88e5", "#2e9e4f"][index] }}>
+              <svg viewBox="0 0 24 24" className="h-5.5 w-5.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={WHY_ICONS[index]} />
+              </svg>
+            </span>
+            <h3 className="mt-4 font-semibold text-navy-950">{title}</h3>
+            <p className="mt-1.5 text-sm leading-6 text-slate-600">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// withWhy=false: only the main businesses (the home page shows "Why
+// Gazellekey" beside "What we do" instead)
 export default function HomeSpotlight({
   lang,
   jobs,
   countries,
   fertilizer,
+  withWhy = true,
 }: {
   lang: Lang;
   jobs: number;
   countries: number;
   fertilizer: { price: number; currency: string } | null;
+  withWhy?: boolean;
 }) {
   const c = COPY[lang];
   return (
@@ -169,7 +198,7 @@ export default function HomeSpotlight({
         </div>
       </section>
 
-      <section className="stage-3d py-20">
+      {withWhy ? <section className="stage-3d py-20">
         <div className="container-page">
           <div className="max-w-2xl">
             <p className="eyebrow">{c.whyEyebrow}</p>
@@ -189,7 +218,7 @@ export default function HomeSpotlight({
             ))}
           </ul>
         </div>
-      </section>
+      </section> : null}
     </>
   );
 }

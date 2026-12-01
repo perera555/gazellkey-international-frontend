@@ -100,8 +100,49 @@ const COPY: Record<Lang, Copy> = {
   },
 };
 
-export default function BusinessShowcase({ lang, heading = true }: { lang: Lang; heading?: boolean }) {
+// half: for one half of a two-column row on the home page ("What we do" beside
+// "Why Gazellekey") - no section of its own, heading on the left, smaller tiles
+export default function BusinessShowcase({ lang, heading = true, half = false }: { lang: Lang; heading?: boolean; half?: boolean }) {
   const c = COPY[lang];
+  const tiles = (
+    <ul className={half ? "mt-8 grid grid-cols-2 gap-3 sm:gap-4" : "mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
+      {BUSINESSES.map((business, index) => {
+        const [title, text] = c.items[business.key];
+        return (
+          <li key={business.key} className="rise" style={{ animationDelay: `${index * 70}ms` }}>
+            <Tilt className="h-full rounded-[1.75rem]">
+              {/* half on phones: two per row, icon and name only */}
+              <Link href={business.href} className={`card-3d group flex h-full ${half ? "flex-col items-start gap-3 p-3.5 sm:flex-row sm:gap-4 sm:p-4" : "items-start gap-5 p-6"}`}>
+                <span className={`icon-3d shrink-0 ${half ? "h-11 w-11" : "h-14 w-14"}`} style={{ ["--tone" as string]: business.tone }}>
+                  <svg viewBox="0 0 24 24" className={half ? "h-5.5 w-5.5" : "h-7 w-7"} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={ICONS[business.key]} />
+                  </svg>
+                </span>
+                <span className="min-w-0">
+                  <span className={`block font-semibold tracking-tight text-navy-950 ${half ? "text-[0.95rem] leading-5 sm:text-base" : "text-lg"}`}>{title}</span>
+                  <span className={`mt-1 text-slate-600 ${half ? "hidden text-[0.8rem] leading-5 sm:block" : "block text-sm leading-6"}`}>{text}</span>
+                  <span className={`items-center gap-1 text-sm font-semibold text-gold-600 transition group-hover:gap-2 ${half ? "mt-2 hidden sm:inline-flex" : "mt-3 inline-flex"}`}>
+                    {c.explore} <span aria-hidden="true">→</span>
+                  </span>
+                </span>
+              </Link>
+            </Tilt>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  if (half) {
+    return (
+      <div>
+        <p className="eyebrow">{c.eyebrow}</p>
+        <h2 className="heading-display mt-3 text-3xl sm:text-4xl">{c.title}</h2>
+        <p className="mt-3 text-slate-600">{c.text}</p>
+        {tiles}
+      </div>
+    );
+  }
   return (
     <section className="stage-3d py-20">
       <div className="container-page">
@@ -112,31 +153,7 @@ export default function BusinessShowcase({ lang, heading = true }: { lang: Lang;
             <p className="mt-4 text-slate-600">{c.text}</p>
           </div>
         ) : null}
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {BUSINESSES.map((business, index) => {
-            const [title, text] = c.items[business.key];
-            return (
-              <li key={business.key} className="rise" style={{ animationDelay: `${index * 70}ms` }}>
-                <Tilt className="h-full rounded-[1.75rem]">
-                  <Link href={business.href} className="card-3d group flex h-full items-start gap-5 p-6">
-                    <span className="icon-3d h-14 w-14 shrink-0" style={{ ["--tone" as string]: business.tone }}>
-                      <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d={ICONS[business.key]} />
-                      </svg>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block text-lg font-semibold tracking-tight text-navy-950">{title}</span>
-                      <span className="mt-1 block text-sm leading-6 text-slate-600">{text}</span>
-                      <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-gold-600 transition group-hover:gap-2">
-                        {c.explore} <span aria-hidden="true">→</span>
-                      </span>
-                    </span>
-                  </Link>
-                </Tilt>
-              </li>
-            );
-          })}
-        </ul>
+        {tiles}
       </div>
     </section>
   );
