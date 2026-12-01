@@ -1,9 +1,11 @@
+import BannerSlider from "@/components/ads/BannerSlider";
+import { getBanners } from "@/lib/banners";
 import Image from "next/image";
 import Link from "next/link";
 import BusinessShowcase from "@/components/site/BusinessShowcase";
 import GallerySection from "@/components/site/GallerySection";
 import StaffTripsBand from "@/components/site/StaffTripsBand";
-import HomeSpotlight from "@/components/site/HomeSpotlight";
+import HomeSpotlight, { WhyGazellekey } from "@/components/site/HomeSpotlight";
 import { apiGetBody } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
 import PersonalitiesBand from "@/components/stories/PersonalitiesBand";
@@ -48,10 +50,11 @@ export default async function HomePage() {
     apiGet<TravelPlaces>("/api/travel/places"), // country -> place lists for the search
   ]);
   // live numbers for the spotlight band
-  const [openJobs, fertilizer, worldClock] = await Promise.all([
+  const [openJobs, fertilizer, worldClock, homeBanners] = await Promise.all([
     apiGet<{ country: string }[]>("/api/jobs/vacancies?view=public&pageSize=100"),
     apiGetBody<{ data: { price: number; currency: string }[] }>("/api/shop/catalogue?category=Fertilizer&sort=price-asc&pageSize=1"),
     getWorldClockData(), // live clocks + weather band under the hero
+    getBanners("HOME_SLIDER"), // offers and ads from the admin
   ]);
   const jobList = openJobs.ok ? openJobs.data : [];
   const fertilizerPrice = fertilizer.ok ? (fertilizer.body.data[0] ?? null) : null;
@@ -99,22 +102,39 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Every business as 3D tiles */}
-      <BusinessShowcase lang={lang} />
+      {/* Offers and paid ads from the admin (Ads & banners > Home page slider) */}
+      <BannerSlider banners={homeBanners} />
 
-      {/* Well-known personalities who got their visa with us */}
-      <PersonalitiesBand lang={lang} />
+      {/* every section below has a gold line above it (globals.css .home-sections) */}
+      <div className="home-sections">
+      {/* Row: What we do | Why Gazellekey (side by side on wide screens) */}
+      <section className="stage-3d py-16">
+        <div className="container-page grid items-start gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
+          <BusinessShowcase lang={lang} half />
+          <SplitLine />
+          {/* stays in view while the longer business list scrolls past */}
+          <div className="lg:sticky lg:top-32">
+            <WhyGazellekey lang={lang} />
+          </div>
+        </div>
+      </section>
 
-      {/* Work visa + fertilizer, why choose us */}
+      {/* Main businesses: work visa + fertilizer (full width) */}
       <HomeSpotlight
         lang={lang}
         jobs={jobList.length}
         countries={new Set(jobList.map((job) => job.country)).size}
         fertilizer={fertilizerPrice ? { price: Number(fertilizerPrice.price), currency: fertilizerPrice.currency } : null}
+        withWhy={false}
       />
 
-      {/* Tours */}
-      <section className="reveal container-page py-20">
+      {/* Well-known personalities who got their visa with us */}
+      <PersonalitiesBand lang={lang} />
+
+      {/* Row: Tours | One team, one simple process + Track everything */}
+      <section className="reveal container-page grid items-start gap-10 py-16 lg:grid-cols-[1.35fr_auto_1fr] lg:gap-12">
+        {/* Tours */}
+        <div className="min-w-0">
         <SectionHeading
           title={tours.ok && tours.data.length > 0 ? w.popularTours : w.popularDestinations}
           text={w.toursText}
@@ -122,8 +142,8 @@ export default async function HomePage() {
           href="/travel"
         />
         {tours.ok && tours.data.length > 0 ? (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {tours.data.map((tour) => (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            {tours.data.slice(0, 2).map((tour) => (
               <ItemCard
                 key={tour.id}
                 href={`/travel/${tour.slug}`}
@@ -138,10 +158,41 @@ export default async function HomePage() {
             ))}
           </div>
         ) : null}
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-2 gap-5">
           {DESTINATIONS.map((place) => (
-            <PhotoTile key={place.name} href={place.href} image={place.image} title={place.name} text={place.text} tall />
+            <PhotoTile key={place.name} href={place.href} image={place.image} title={place.name} text={place.text} />
           ))}
+        </div>
+        </div>
+
+        <SplitLine />
+
+        {/* How it works + Track everything (stays in view beside the tours) */}
+        <div className="space-y-6 lg:sticky lg:top-32">
+          <div>
+            <h2 className="heading-display text-3xl sm:text-4xl">{w.processTitle}</h2>
+            <ol className="mt-8 space-y-4">
+              {w.process.map(([title, text], index) => (
+                <li key={title} className="card-3d flex items-start gap-4 p-5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-lg font-bold text-gold-400">
+                    {index + 1}
+                  </span>
+                  <span>
+                    <span className="block text-lg font-semibold tracking-tight text-navy-950">{title}</span>
+                    <span className="mt-1 block text-sm text-slate-600">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="relative overflow-hidden rounded-[1.75rem] bg-linear-to-br from-navy-950 to-navy-900 p-7 text-white shadow-[0_30px_60px_-30px_rgba(6,11,26,0.8)]">
+            <div className="grid-floor opacity-60" aria-hidden="true" />
+            <div className="relative">
+              <h2 className="text-3d text-2xl sm:text-3xl">{w.trackTitle}</h2>
+              <p className="mt-2 text-white/70">{w.trackText}</p>
+              <Link href="/register" className="btn-gold mt-5">{w.createAccount}</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -239,36 +290,21 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      {/* How it works */}
-      <section className="reveal container-page py-20">
-        <h2 className="heading-display text-center text-3xl sm:text-4xl">{w.processTitle}</h2>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {w.process.map(([title, text], index) => (
-            <div key={title} className="card p-7">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-navy-900 text-lg font-bold text-gold-400">
-                {index + 1}
-              </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-navy-950">{title}</h3>
-              <p className="mt-2 text-sm text-slate-600">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Live world clocks and weather (full page: /world-time) */}
       <WorldTimeStrip data={worldClock} />
-
-      <section className="relative overflow-hidden bg-linear-to-r from-navy-950 to-navy-900 py-16 text-white">
-        <div className="grid-floor opacity-70" aria-hidden="true" />
-        <div className="container-page relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div>
-            <h2 className="text-3d text-3xl">{w.trackTitle}</h2>
-            <p className="mt-2 text-white/70">{w.trackText}</p>
-          </div>
-          <Link href="/register" className="btn-gold shrink-0">{w.createAccount}</Link>
-        </div>
-      </section>
+      </div>
     </>
+  );
+}
+
+// The soft gold line between two side-by-side sections: down the middle on
+// wide screens, across between them on phones (where they stack)
+function SplitLine() {
+  return (
+    <div
+      aria-hidden="true"
+      className="h-px w-full bg-linear-to-r from-transparent via-gold-400/70 to-transparent lg:h-auto lg:w-px lg:self-stretch lg:bg-linear-to-b"
+    />
   );
 }
 

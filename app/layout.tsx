@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
+import PageStrip from "@/components/ads/PageStrip";
+import TopBar from "@/components/ads/TopBar";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import ChatWidget from "@/components/chat/ChatWidget";
 import Toasts from "@/components/site/Toasts";
@@ -125,8 +127,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           // JSON, with "<" escaped so text can never close the script tag
           dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteData(), companyData()]).replace(/</g, "\\u003c") }}
         />
+        {/* ads & banners from the admin: announcement bar and the strip above the footer */}
+        <TopBar />
         <Header />
         <main className="flex-1">{children}</main>
+        <PageStrip />
         <Footer />
         <WhatsAppButton />
         {/* AI assistant bubble; sits above the WhatsApp button when that is shown */}
