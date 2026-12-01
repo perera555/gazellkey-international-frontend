@@ -107,14 +107,30 @@ export default async function HomePage() {
 
       {/* every section below has a gold line above it (globals.css .home-sections) */}
       <div className="home-sections">
-      {/* Row: What we do | Why Gazellekey (side by side on wide screens) */}
+      {/* Row: What we do | Why Gazellekey + One team, one simple process
+          (both explain how we work; side by side on wide screens) */}
       <section className="stage-3d py-16">
         <div className="container-page grid items-start gap-10 lg:grid-cols-[1fr_auto_1fr] lg:gap-12">
           <BusinessShowcase lang={lang} half />
           <SplitLine />
-          {/* stays in view while the longer business list scrolls past */}
-          <div className="lg:sticky lg:top-32">
+          <div className="space-y-12">
             <WhyGazellekey lang={lang} />
+            <div>
+              <h2 className="heading-display text-3xl sm:text-4xl">{w.processTitle}</h2>
+              <ol className="mt-8 space-y-4">
+                {w.process.map(([title, text], index) => (
+                  <li key={title} className="card-3d flex items-start gap-4 p-5">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-lg font-bold text-gold-400">
+                      {index + 1}
+                    </span>
+                    <span>
+                      <span className="block text-lg font-semibold tracking-tight text-navy-950">{title}</span>
+                      <span className="mt-1 block text-sm text-slate-600">{text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -131,9 +147,8 @@ export default async function HomePage() {
       {/* Well-known personalities who got their visa with us */}
       <PersonalitiesBand lang={lang} />
 
-      {/* Row: Tours | One team, one simple process + Track everything */}
-      <section className="reveal container-page grid items-start gap-10 py-16 lg:grid-cols-[1.35fr_auto_1fr] lg:gap-12">
-        {/* Tours */}
+      {/* Tours (full width), then "Track everything in one place" */}
+      <section className="reveal container-page py-16">
         <div className="min-w-0">
         <SectionHeading
           title={tours.ok && tours.data.length > 0 ? w.popularTours : w.popularDestinations}
@@ -142,8 +157,8 @@ export default async function HomePage() {
           href="/travel"
         />
         {tours.ok && tours.data.length > 0 ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            {tours.data.slice(0, 2).map((tour) => (
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {tours.data.slice(0, 3).map((tour) => (
               <ItemCard
                 key={tour.id}
                 href={`/travel/${tour.slug}`}
@@ -158,41 +173,21 @@ export default async function HomePage() {
             ))}
           </div>
         ) : null}
-        <div className="mt-5 grid grid-cols-2 gap-5">
+        <div className="mt-5 grid grid-cols-2 gap-5 lg:grid-cols-4">
           {DESTINATIONS.map((place) => (
             <PhotoTile key={place.name} href={place.href} image={place.image} title={place.name} text={place.text} />
           ))}
         </div>
         </div>
 
-        <SplitLine />
-
-        {/* How it works + Track everything (stays in view beside the tours) */}
-        <div className="space-y-6 lg:sticky lg:top-32">
-          <div>
-            <h2 className="heading-display text-3xl sm:text-4xl">{w.processTitle}</h2>
-            <ol className="mt-8 space-y-4">
-              {w.process.map(([title, text], index) => (
-                <li key={title} className="card-3d flex items-start gap-4 p-5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-900 text-lg font-bold text-gold-400">
-                    {index + 1}
-                  </span>
-                  <span>
-                    <span className="block text-lg font-semibold tracking-tight text-navy-950">{title}</span>
-                    <span className="mt-1 block text-sm text-slate-600">{text}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+        {/* Track everything in one place (slim band under the tours) */}
+        <div className="relative mt-10 flex flex-col items-start justify-between gap-4 overflow-hidden rounded-[1.75rem] bg-linear-to-br from-navy-950 to-navy-900 p-7 text-white shadow-[0_30px_60px_-30px_rgba(6,11,26,0.8)] sm:flex-row sm:items-center">
+          <div className="grid-floor opacity-60" aria-hidden="true" />
+          <div className="relative">
+            <h2 className="text-3d text-2xl sm:text-3xl">{w.trackTitle}</h2>
+            <p className="mt-2 text-white/70">{w.trackText}</p>
           </div>
-          <div className="relative overflow-hidden rounded-[1.75rem] bg-linear-to-br from-navy-950 to-navy-900 p-7 text-white shadow-[0_30px_60px_-30px_rgba(6,11,26,0.8)]">
-            <div className="grid-floor opacity-60" aria-hidden="true" />
-            <div className="relative">
-              <h2 className="text-3d text-2xl sm:text-3xl">{w.trackTitle}</h2>
-              <p className="mt-2 text-white/70">{w.trackText}</p>
-              <Link href="/register" className="btn-gold mt-5">{w.createAccount}</Link>
-            </div>
-          </div>
+          <Link href="/register" className="btn-gold relative shrink-0">{w.createAccount}</Link>
         </div>
       </section>
 
