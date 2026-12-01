@@ -356,6 +356,12 @@ a.card-3d:hover,
   flex: none;
   transition: transform 0.4s ease;
 }
+/* Home page: a soft gold line between every section, so each one reads as
+   its own block */
+.home-sections > * + * {
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgb(212 166 74 / 0.75) 20%, rgb(212 166 74 / 0.75) 80%, transparent) 1;
+}
 .marquee-item:hover {
   transform: translateY(-8px) scale(1.04);
 }
