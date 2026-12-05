@@ -180,14 +180,30 @@ export default async function HomePage() {
         </div>
         </div>
 
-        {/* Track everything in one place (slim band under the tours) */}
-        <div className="relative mt-10 flex flex-col items-start justify-between gap-4 overflow-hidden rounded-[1.75rem] bg-linear-to-br from-navy-950 to-navy-900 p-7 text-white shadow-[0_30px_60px_-30px_rgba(6,11,26,0.8)] sm:flex-row sm:items-center">
-          <div className="grid-floor opacity-60" aria-hidden="true" />
-          <div className="relative">
-            <h2 className="text-3d text-2xl sm:text-3xl">{w.trackTitle}</h2>
-            <p className="mt-2 text-white/70">{w.trackText}</p>
+        {/* Free member card: sign up (light card with a gold corner shape) */}
+        <div className="relative mt-10 overflow-hidden rounded-[1.75rem] border border-white bg-linear-to-br from-white via-sky-50 to-amber-50 px-7 py-10 shadow-[0_30px_60px_-35px_rgba(6,11,26,0.45)] ring-1 ring-slate-200/70 sm:px-14 sm:py-14">
+          <div
+            aria-hidden="true"
+            className="absolute -right-10 -top-12 h-40 w-40 rotate-45 rounded-[2.25rem] bg-linear-to-br from-gold-400 to-gold-600 shadow-[0_20px_40px_-15px_rgba(160,120,20,0.6)] sm:-right-8 sm:-top-14 sm:h-52 sm:w-52"
+          />
+          <div className="relative max-w-2xl">
+            <h2 className="heading-display text-4xl leading-[1.05] font-extrabold text-navy-950 sm:text-5xl">{w.trackTitle}</h2>
+            <p className="mt-4 text-lg text-slate-600">{w.trackText}</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/register"
+                className="rounded-2xl bg-linear-to-b from-navy-700 to-navy-900 px-6 py-3.5 font-semibold text-white shadow-[0_6px_0_0_rgba(6,11,26,0.85),0_18px_30px_-10px_rgba(30,64,175,0.6)] transition hover:-translate-y-0.5"
+              >
+                {w.createAccount}
+              </Link>
+              <Link
+                href="/appointments"
+                className="rounded-2xl bg-white px-6 py-3.5 font-semibold text-navy-900 shadow-[0_4px_0_0_rgba(203,213,225,1)] ring-1 ring-slate-200 transition hover:-translate-y-0.5"
+              >
+                {w.bookAppointment}
+              </Link>
+            </div>
           </div>
-          <Link href="/register" className="btn-gold relative shrink-0">{w.createAccount}</Link>
         </div>
       </section>
 

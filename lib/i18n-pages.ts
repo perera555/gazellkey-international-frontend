@@ -50,6 +50,7 @@ type Words = {
     trackTitle: string;
     trackText: string;
     createAccount: string;
+    bookAppointment: string;
     viewAll: string;
   };
   about: {
@@ -165,9 +166,10 @@ const en: Words = {
       ["Track it in your account", "Follow bookings, orders, payments and documents in one place."],
     ],
     reviewsHeading: "Loved by our travellers",
-    trackTitle: "Track everything in one place",
-    trackText: "Create a free account to follow your enquiries, accept quotations and download your documents.",
+    trackTitle: "Get your free Gazellekey member card",
+    trackText: "Sign up to earn points, follow your enquiries and appointments, and get member offers from every division.",
     createAccount: "Create an account",
+    bookAppointment: "Book an appointment",
     viewAll: "View All",
   },
   about: {
@@ -289,9 +291,10 @@ const si: Words = {
       ["ඔබේ ගිණුමේ පසුවිපරම් කරන්න", "වෙන්කිරීම්, ඇණවුම්, ගෙවීම් සහ ලේඛන එක තැනක බලන්න."],
     ],
     reviewsHeading: "අපේ සංචාරකයින්ගේ ප්‍රසාදය",
-    trackTitle: "සියල්ල එක තැනක පසුවිපරම් කරන්න",
-    trackText: "ඔබේ විමසීම් පසුවිපරම් කිරීමට, මිල ගණන් පිළිගැනීමට සහ ලේඛන බාගැනීමට නොමිලේ ගිණුමක් සාදන්න.",
+    trackTitle: "ඔබේ නොමිලේ Gazellekey සාමාජික කාඩ්පත ලබාගන්න",
+    trackText: "ලකුණු උපයා ගැනීමට, ඔබේ විමසීම් සහ හමුවීම් පසුවිපරම් කිරීමට සහ සෑම අංශයකින්ම සාමාජික දීමනා ලබා ගැනීමට ලියාපදිංචි වන්න.",
     createAccount: "ගිණුමක් සාදන්න",
+    bookAppointment: "හමුවීමක් වෙන් කරන්න",
     viewAll: "සියල්ල බලන්න",
   },
   about: {
@@ -413,9 +416,10 @@ const ta: Words = {
       ["உங்கள் கணக்கில் பின்தொடருங்கள்", "முன்பதிவுகள், ஆர்டர்கள், கொடுப்பனவுகள் மற்றும் ஆவணங்களை ஒரே இடத்தில் பாருங்கள்."],
     ],
     reviewsHeading: "எங்கள் பயணிகளின் விருப்பம்",
-    trackTitle: "அனைத்தையும் ஒரே இடத்தில் பின்தொடருங்கள்",
-    trackText: "உங்கள் விசாரணைகளைப் பின்தொடர, விலைக்குறிப்புகளை ஏற்க மற்றும் ஆவணங்களைப் பதிவிறக்க இலவசக் கணக்கை உருவாக்குங்கள்.",
+    trackTitle: "உங்கள் இலவச Gazellekey உறுப்பினர் அட்டையைப் பெறுங்கள்",
+    trackText: "புள்ளிகளைப் பெற, உங்கள் விசாரணைகள் மற்றும் சந்திப்புகளைப் பின்தொடர, ஒவ்வொரு பிரிவிலிருந்தும் உறுப்பினர் சலுகைகளைப் பெற பதிவு செய்யுங்கள்.",
     createAccount: "கணக்கை உருவாக்கவும்",
+    bookAppointment: "சந்திப்பை முன்பதிவு செய்யவும்",
     viewAll: "அனைத்தையும் பாருங்கள்",
   },
   about: {
@@ -537,9 +541,10 @@ const es: Words = {
       ["Síguelo en tu cuenta", "Consulta reservas, pedidos, pagos y documentos en un solo lugar."],
     ],
     reviewsHeading: "Lo que dicen nuestros viajeros",
-    trackTitle: "Todo en un solo lugar",
-    trackText: "Crea una cuenta gratuita para seguir tus consultas, aceptar presupuestos y descargar tus documentos.",
+    trackTitle: "Consigue tu tarjeta de socio Gazellekey gratis",
+    trackText: "Regístrate para ganar puntos, seguir tus consultas y citas, y recibir ofertas para socios de todas las divisiones.",
     createAccount: "Crear una cuenta",
+    bookAppointment: "Reservar una cita",
     viewAll: "Ver todo",
   },
   about: {
