@@ -5,6 +5,25 @@ import Logo from "@/components/site/Logo";
 import SocialIcon from "@/components/site/SocialIcon";
 import ContactLines from "@/components/site/ContactLines";
 import { SOCIAL_LABELS, socialProfiles } from "@/lib/social";
+import { Lang } from "@/lib/i18n";
+import { apiGet } from "@/lib/api";
+
+// Link to our previous website. Management shows or hides it in the admin
+// (Website > Show / hide on website); hidden = not on the website at all.
+type SwitchBlock = { status: string; body: { url?: unknown } | null };
+async function previousSiteUrl() {
+  const result = await apiGet<SwitchBlock>("/api/content/footer.previous-site");
+  if (!result.ok || result.data.status != "PUBLISHED") return null; // staff also get drafts, so check
+  const url = result.data.body?.url;
+  return typeof url == "string" && /^https?:\/\//.test(url) ? url : null;
+}
+
+const PREVIOUS_SITE: Record<Lang, string> = {
+  en: "Our previous website",
+  si: "අපගේ පෙර වෙබ් අඩවිය",
+  ta: "எங்கள் முந்தைய இணையதளம்",
+  es: "Nuestro sitio web anterior",
+};
 import { getDictionary } from "@/lib/i18n-server";
 import { PAGE_WORDS } from "@/lib/i18n-pages";
 import { NAV_WORDS } from "@/lib/i18n-nav";
@@ -12,7 +31,7 @@ import { NAV_WORDS } from "@/lib/i18n-nav";
 // A compact footer: logo, social and enquiry button on one line; the hotline,
 // email and office as three cards; the divisions and pages as short rows.
 export default async function Footer() {
-  const [user, { lang }] = await Promise.all([getSessionUser(), getDictionary()]);
+  const [user, { lang }, previousSite] = await Promise.all([getSessionUser(), getDictionary(), previousSiteUrl()]);
   const profiles = socialProfiles();
   const w = PAGE_WORDS[lang].footer;
   const names = PAGE_WORDS[lang].divisionNames;
@@ -22,6 +41,7 @@ export default async function Footer() {
     { href: "/appointments", label: w.bookAppointment },
     { href: "/gallery", label: w.gallery },
     { href: "/reviews", label: w.reviews },
+    { href: "/branches", label: NAV_WORDS[lang].branches },
     { href: "/staff-trips", label: NAV_WORDS[lang].staffTrips },
     { href: "/guide", label: w.guide },
     ...(user
@@ -96,6 +116,11 @@ export default async function Footer() {
       <div className="relative border-t border-white/5">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-4 text-xs text-white/45 sm:flex-row">
           <p>© {new Date().getFullYear()} Gazellekey International (Pvt) Ltd. {w.rights}</p>
+          {previousSite ? (
+            <a href={previousSite} target="_blank" rel="noopener noreferrer" className="hover:text-gold-400">
+              {PREVIOUS_SITE[lang]}: <span className="font-medium text-white/70">{previousSite.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span> ↗
+            </a>
+          ) : null}
           {/* Staff sign in to the separate admin portal */}
           <a href={ADMIN_URL} className="inline-flex items-center gap-1.5 hover:text-gold-400">
             <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
