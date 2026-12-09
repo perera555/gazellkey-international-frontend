@@ -11,6 +11,7 @@ import { param } from "@/lib/format";
 import { getSessionUser } from "@/lib/session";
 import { getDictionary } from "@/lib/i18n-server";
 import { PAGE_WORDS } from "@/lib/i18n-pages";
+import { NAV_WORDS } from "@/lib/i18n-nav";
 
 export const metadata: Metadata = { title: "Contact / Enquiry" };
 
@@ -98,6 +99,11 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         {/* Google map of the office + directions */}
         <div className="container-page pb-16">
           <OfficeMap lang={lang} />
+          <p className="mt-4 text-center text-sm">
+            <Link href="/branches" className="font-semibold text-navy-900 underline underline-offset-4 hover:text-gold-600">
+              {NAV_WORDS[lang].branches} →
+            </Link>
+          </p>
         </div>
       </section>
 
