@@ -20,6 +20,8 @@ type Props = {
   showCompany?: boolean;
   prefill?: { firstName?: string; lastName?: string; email?: string };
   submitLabel?: string;
+  messagePlaceholder?: string;
+  consentNote?: string | null; // replaces the booking note under the checkbox (null = none)
 };
 
 // FR-SH-02: every division page has a clear enquiry action
@@ -181,7 +183,7 @@ export default function EnquiryForm(props: Props) {
           rows={5}
           className="input"
           defaultValue={props.defaultMessage}
-          placeholder="Dates, quantities, destination, budget - anything that helps us quote."
+          placeholder={props.messagePlaceholder ?? "Dates, quantities, destination, budget - anything that helps us quote."}
         />
       </div>
 
@@ -200,7 +202,9 @@ export default function EnquiryForm(props: Props) {
           onChange={setAccepted}
           intro="I agree that Gazellekey may use my details to answer this enquiry, and I have read the"
           note={
-            isVisa
+            props.consentNote !== undefined
+              ? props.consentNote ?? undefined
+              : isVisa
               ? "Visa decisions are made only by the government authorities. We cannot guarantee approval, and government fees are usually non-refundable."
               : division == "TRAVEL"
                 ? `If you book, the ${travelPoliciesFor(service).map((slug) => (slug == "travel-insurance" ? "" : slug.replace(/-/g, " "))).filter(Boolean)[0] ?? "travel"} terms, our Terms and Conditions, Payment, Cancellation and Refund policies apply - you accept them before you confirm a booking.`

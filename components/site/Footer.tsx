@@ -44,6 +44,7 @@ export default async function Footer() {
     { href: "/gallery", label: w.gallery },
     { href: "/reviews", label: w.reviews },
     { href: "/branches", label: NAV_WORDS[lang].branches },
+    { href: "/partners", label: NAV_WORDS[lang].partners },
     { href: "/staff-trips", label: NAV_WORDS[lang].staffTrips },
     { href: "/guide", label: w.guide },
     ...(user

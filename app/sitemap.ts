@@ -27,6 +27,7 @@ const PAGES: [path: string, change: "daily" | "weekly" | "monthly", priority: nu
   ["/success-stories", "weekly", 0.8],
   ["/team", "monthly", 0.5],
   ["/branches", "monthly", 0.6],
+  ["/partners", "monthly", 0.6],
   ["/world-time", "daily", 0.4],
   ["/contact", "monthly", 0.6],
   ["/guide", "monthly", 0.4],

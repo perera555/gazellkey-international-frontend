@@ -64,6 +64,7 @@ export default async function Header() {
     { href: "/reviews", label: w.reviews },
     { href: "/team", label: w.team },
     { href: "/branches", label: w.branches },
+    { href: "/partners", label: w.partners },
     { href: "/staff-trips", label: w.staffTrips },
     { href: "/world-time", label: w.worldTime },
   ];

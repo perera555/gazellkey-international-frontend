@@ -14,6 +14,7 @@ export type NavWords = {
   reviews: string;
   team: string;
   branches: string;
+  partners: string;
   worldTime: string;
   staffTrips: string;
   successStories: string;
@@ -54,6 +55,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     reviews: "Reviews",
     team: "Our team",
     branches: "Our branches",
+    partners: "Our partners",
     worldTime: "World time",
     staffTrips: "Staff trips abroad",
     successStories: "Success stories",
@@ -92,6 +94,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     reviews: "සමාලෝචන",
     team: "අපගේ කණ්ඩායම",
     branches: "අපගේ ශාඛා",
+    partners: "අපගේ හවුල්කරුවන්",
     worldTime: "ලෝක වේලාව",
     staffTrips: "කාර්ය මණ්ඩල විදේශ චාරිකා",
     successStories: "සාර්ථක කතා",
@@ -130,6 +133,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     reviews: "மதிப்புரைகள்",
     team: "எங்கள் குழு",
     branches: "எங்கள் கிளைகள்",
+    partners: "எங்கள் கூட்டாளர்கள்",
     worldTime: "உலக நேரம்",
     staffTrips: "ஊழியர் வெளிநாட்டுப் பயணங்கள்",
     successStories: "வெற்றிக் கதைகள்",
@@ -168,6 +172,7 @@ export const NAV_WORDS: Record<Lang, NavWords> = {
     reviews: "Opiniones",
     team: "Nuestro equipo",
     branches: "Nuestras sucursales",
+    partners: "Nuestros socios",
     worldTime: "Hora mundial",
     staffTrips: "Viajes del personal",
     successStories: "Casos de éxito",
