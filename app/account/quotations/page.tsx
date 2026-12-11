@@ -108,7 +108,7 @@ function QuotationCard({ quotation }: { quotation: MyQuotation }) {
 
       {canAnswer ? (
         <div className="border-t border-slate-100 px-5 py-4">
-          <QuotationActions quotationId={quotation.id} />
+          <QuotationActions quotationId={quotation.id} division={quotation.division} serviceType={quotation.enquiry?.serviceType} />
         </div>
       ) : null}
     </article>

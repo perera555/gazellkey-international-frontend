@@ -7,6 +7,8 @@ import { apiRequest } from "@/lib/api-client";
 import { formatMoney } from "@/lib/format";
 import { RENTAL_EVENT_TYPES, rentalDayCount } from "@/lib/rentals";
 import { RentalItem } from "@/lib/types";
+import PolicyConsent from "@/components/legal/PolicyConsent";
+import { CONSENT_SETS } from "@/lib/policies";
 
 type Prefill = { firstName: string; lastName: string; email: string } | null;
 type Availability = Record<string, number>; // itemId -> units free on every chosen day
@@ -37,6 +39,7 @@ export default function RentalPlanner({
   const [loaded, setLoaded] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [accepted, setAccepted] = useState(false);
   const [done, setDone] = useState<{ reference: string; total: string; currency: string } | null>(null);
 
   const today = todayInColombo();
@@ -156,6 +159,7 @@ export default function RentalPlanner({
         email: text("email"),
         phone: text("phone"),
         website: text("website") || undefined,
+        acceptTerms: accepted,
       },
     );
     setSending(false);
@@ -419,6 +423,10 @@ export default function RentalPlanner({
             </div>
             {/* honeypot: hidden from people, bots fill it in */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+
+            <div className="mt-5">
+              <PolicyConsent id="rental-consent" slugs={CONSENT_SETS.RENTAL_BOOKING} checked={accepted} onChange={setAccepted} />
+            </div>
 
             {error ? (
               <p role="alert" className="mt-5 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">

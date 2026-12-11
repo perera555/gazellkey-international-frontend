@@ -3,6 +3,7 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { approvedLabel, SuccessStory, storyAnchor, youtubeEmbed } from "@/lib/success-stories";
+import ExternalEmbed from "@/components/legal/ExternalEmbed";
 
 function initials(name: string) {
   return name
@@ -39,14 +40,16 @@ export default function StoryCard({ story, siteUrl, compact = false }: { story: 
       {story.videoFile ? (
         <video src={story.videoFile} controls preload="metadata" playsInline className="aspect-video w-full bg-black object-contain" poster={story.photos[0]} />
       ) : embed ? (
-        <iframe
-          src={embed}
-          title={`${story.name} - video`}
-          className="aspect-video w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          loading="lazy"
-        />
+        <ExternalEmbed provider={/facebook/i.test(embed) ? "Facebook" : "YouTube"} openUrl={story.videoUrl} className="aspect-video w-full" dark>
+          <iframe
+            src={embed}
+            title={`${story.name} - video`}
+            className="aspect-video w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </ExternalEmbed>
       ) : story.photos.length > 0 ? (
         // the whole photo (heads are never cut off), on a blurred copy of itself
         <div className="relative aspect-4/3 w-full overflow-hidden bg-navy-950">

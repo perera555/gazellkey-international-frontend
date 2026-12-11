@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AccountHeading } from "@/components/account/AccountTable";
 import ErrorNote from "@/components/site/ErrorNote";
 import Pagination from "@/components/site/Pagination";
@@ -21,7 +22,7 @@ export default async function MyOrdersPage({ searchParams }: PageProps<"/account
     <>
       <AccountHeading
         title="Orders & bookings"
-        text="Created when you accept a quotation or buy from our online shop. Shipments show live tracking milestones."
+        text="Created when you accept a quotation or buy from our online shop. Your booking reference, status, payments and tracking are shown here."
       />
       {!orders.ok ? (
         <ErrorNote message={orders.message} />
@@ -38,6 +39,15 @@ export default async function MyOrdersPage({ searchParams }: PageProps<"/account
     </>
   );
 }
+
+// What each booking status means for the customer
+const STATUS_HELP: Record<string, string> = {
+  PENDING: "Pending: we are checking availability with the supplier and will send payment instructions. Not confirmed yet.",
+  CONFIRMED: "Confirmed: your booking is confirmed. Keep the booking reference for any question, change or cancellation.",
+  IN_FULFILMENT: "In progress: we are issuing tickets / vouchers or preparing your order.",
+  COMPLETED: "Completed: everything has been delivered. Thank you!",
+  CANCELLED: "Cancelled: see Requests for any refund due under the Refund Policy.",
+};
 
 function OrderCard({ order }: { order: MyOrder }) {
   const money = (value: string) => formatMoney(value, order.currency);
@@ -76,6 +86,16 @@ function OrderCard({ order }: { order: MyOrder }) {
             <div><dt className="inline text-slate-500">Balance due </dt><dd className="inline font-semibold text-navy-900">{money(String(balance))}</dd></div>
           ) : null}
         </dl>
+        <p className="mt-3 rounded-lg bg-navy-50 px-3 py-2 text-xs text-slate-600">{STATUS_HELP[order.status] ?? ""}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {order.status != "CANCELLED" && order.status != "COMPLETED" ? (
+            <Link href={`/account/requests?type=CANCELLATION&order=${order.id}`} className="btn-outline btn-sm">Cancel / change booking</Link>
+          ) : null}
+          {Number(order.amountPaid) > 0 ? (
+            <Link href={`/account/requests?type=REFUND&order=${order.id}`} className="btn-outline btn-sm">Ask for a refund</Link>
+          ) : null}
+          <Link href="/account/payments" className="btn-outline btn-sm">Payments & receipts</Link>
+        </div>
       </div>
 
       {order.shipments.map((shipment) => (

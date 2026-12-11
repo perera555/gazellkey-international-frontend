@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { GalleryPhoto } from "@/lib/types";
 import { youtubeEmbed } from "@/lib/success-stories";
+import ExternalEmbed from "@/components/legal/ExternalEmbed";
 
 function placeOf(photo: GalleryPhoto) {
   return [photo.place, photo.country].filter(Boolean).join(", ");
@@ -198,15 +199,18 @@ export function Lightbox({ photos, start, onClose }: { photos: GalleryPhoto[]; s
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
         {video ? (
-          <iframe
-            key={photo.id}
-            src={video}
-            title={photo.title}
-            onClick={(event) => event.stopPropagation()}
-            className="lightbox-in aspect-video max-h-full w-full max-w-5xl rounded-xl bg-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          <div onClick={(event) => event.stopPropagation()} className="w-full max-w-5xl">
+            <ExternalEmbed provider={/facebook/i.test(video) ? "Facebook" : "YouTube"} openUrl={photo.videoUrl} className="aspect-video rounded-xl" dark>
+              <iframe
+                key={photo.id}
+                src={video}
+                title={photo.title}
+                className="lightbox-in aspect-video max-h-full w-full rounded-xl bg-black shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </ExternalEmbed>
+          </div>
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img

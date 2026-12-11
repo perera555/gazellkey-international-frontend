@@ -7,6 +7,8 @@ import { apiRequest } from "@/lib/api-client";
 import { CartItem, cartKey, removeFromCart, setCartQuantity } from "@/lib/cart";
 import { formatMoney } from "@/lib/format";
 import { ShopPaymentMethod, ShopPaymentOption } from "@/lib/types";
+import PolicyConsent from "@/components/legal/PolicyConsent";
+import { CONSENT_SETS } from "@/lib/policies";
 
 type Delivery = { phone: string; address: string; city: string; country: string };
 
@@ -115,6 +117,7 @@ export default function CartView({
   const [chosen, setChosen] = useState<Record<string, ChoiceKey>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<{ currency: string; text: string } | null>(null);
+  const [accepted, setAccepted] = useState(false);
 
   if (cart.length == 0) {
     return (
@@ -153,12 +156,18 @@ export default function CartView({
       document.getElementById(`delivery-${missing}`)?.focus();
       return;
     }
+    if (!accepted) {
+      setError({ currency, text: "Please tick the box to accept the terms before you pay." });
+      document.getElementById(`checkout-consent-${currency}`)?.focus();
+      return;
+    }
 
     setBusy(currency);
     setError(null);
     const result = await apiRequest<CheckoutResponse>("POST", "/api/shop/checkout", {
       paymentMethod: method,
       delivery: delivery,
+      acceptTerms: accepted,
       items: items.map((item) => ({
         itemType: item.itemType,
         itemId: item.itemId,
@@ -304,6 +313,11 @@ export default function CartView({
               ) : null}
             </div>
 
+            {signedIn && !staff ? (
+              <div className="border-t border-slate-100 px-5 py-4">
+                <PolicyConsent id={`checkout-consent-${currency}`} slugs={CONSENT_SETS.CHECKOUT} checked={accepted} onChange={setAccepted} />
+              </div>
+            ) : null}
             <div className="flex flex-col gap-4 border-t border-slate-100 bg-navy-50 px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm text-slate-600">Total ({currency})</p>

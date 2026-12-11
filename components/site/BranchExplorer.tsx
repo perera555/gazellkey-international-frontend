@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { DIVISIONS } from "@/lib/divisions";
 import { Branch, countryFlag, digits, directionsUrl, embedMapUrl, HOME_COUNTRY, isHomeCountry } from "@/lib/branches";
+import ExternalEmbed from "@/components/legal/ExternalEmbed";
 
 export type BranchWords = {
   all: string;
@@ -235,14 +236,16 @@ export default function BranchExplorer({
                     <p className="mt-0.5 text-sm text-slate-600">{[selected.address, selected.city, selected.country].filter(Boolean).join(", ")}</p>
                   </div>
                 </div>
-                <iframe
-                  key={selected.id}
-                  title={selected.name}
-                  src={embedMapUrl(selected)}
-                  className="block h-80 w-full border-0 lg:h-[26rem]"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <ExternalEmbed provider="Google Maps" openUrl={directionsUrl(selected)} className="h-80 lg:h-[26rem]">
+                  <iframe
+                    key={selected.id}
+                    title={selected.name}
+                    src={embedMapUrl(selected)}
+                    className="block h-80 w-full border-0 lg:h-[26rem]"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </ExternalEmbed>
                 <div className="flex flex-wrap gap-2 px-5 py-4">
                   <a href={directionsUrl(selected)} target="_blank" rel="noopener noreferrer" className="btn-gold btn-sm">
                     {w.directions} ↗

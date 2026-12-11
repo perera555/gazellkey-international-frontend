@@ -1,5 +1,6 @@
 import { Lang } from "@/lib/i18n";
 import { COMPANY } from "@/lib/social";
+import ExternalEmbed from "@/components/legal/ExternalEmbed";
 
 // "Find our office": a Google map of the Kottawa office (no key needed) and
 // a button that opens directions in Google Maps (phones open the Maps app).
@@ -27,13 +28,15 @@ export default function OfficeMap({ lang }: { lang: Lang }) {
           {w.directions} ↗
         </a>
       </div>
-      <iframe
-        title={w.title}
-        src={`https://www.google.com/maps?q=${query}&z=16&output=embed`}
-        className="block h-72 w-full border-0 sm:h-80"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      <ExternalEmbed provider="Google Maps" openUrl={COMPANY.mapUrl || `https://www.google.com/maps/search/?api=1&query=${query}`} className="h-72 sm:h-80">
+        <iframe
+          title={w.title}
+          src={`https://www.google.com/maps?q=${query}&z=16&output=embed`}
+          className="block h-72 w-full border-0 sm:h-80"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </ExternalEmbed>
     </div>
   );
 }

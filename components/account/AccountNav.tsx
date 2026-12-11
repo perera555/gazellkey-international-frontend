@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/account/jobs", label: "My work visa" },
   { href: "/account/success-story", label: "Share success story" },
   { href: "/account/payments", label: "Payments" },
+  { href: "/account/requests", label: "Requests & complaints" },
   { href: "/account/travel", label: "Travel & events" },
   { href: "/account/documents", label: "Documents" },
   { href: "/account/reviews", label: "My reviews" },

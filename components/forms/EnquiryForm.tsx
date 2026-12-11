@@ -3,6 +3,8 @@
 import { FormEvent, useState } from "react";
 import toast from "react-hot-toast";
 import { apiRequest } from "@/lib/api-client";
+import PolicyConsent from "@/components/legal/PolicyConsent";
+import { CONSENT_SETS, travelPoliciesFor } from "@/lib/policies";
 import { DIVISION_LIST, Option } from "@/lib/divisions";
 import { Division } from "@/lib/types";
 
@@ -28,6 +30,9 @@ export default function EnquiryForm(props: Props) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [reference, setReference] = useState("");
+  const [service, setService] = useState(props.defaultService ?? "");
+  const [accepted, setAccepted] = useState(false);
+  const isVisa = /VISA/i.test(service);
 
   const services =
     props.services ??
@@ -59,6 +64,7 @@ export default function EnquiryForm(props: Props) {
       itemType: props.itemType,
       itemId: props.itemId,
       website: value("website"), // honeypot
+      acceptTerms: accepted,
     });
 
     setSending(false);
@@ -116,6 +122,7 @@ export default function EnquiryForm(props: Props) {
             className="input"
             defaultValue={props.defaultService ?? ""}
             key={division}
+            onChange={(event) => setService(event.target.value)}
           >
             <option value="">General enquiry</option>
             {services.map((service) => (
@@ -182,6 +189,24 @@ export default function EnquiryForm(props: Props) {
       <div className="hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {/* Privacy Policy (and, for visas, the Visa Consultation Disclaimer) */}
+      <div className="sm:col-span-2">
+        <PolicyConsent
+          id={`enquiry-consent-${props.itemId ?? division}`}
+          slugs={isVisa ? CONSENT_SETS.VISA_ENQUIRY : CONSENT_SETS.ENQUIRY}
+          checked={accepted}
+          onChange={setAccepted}
+          intro="I agree that Gazellekey may use my details to answer this enquiry, and I have read the"
+          note={
+            isVisa
+              ? "Visa decisions are made only by the government authorities. We cannot guarantee approval, and government fees are usually non-refundable."
+              : division == "TRAVEL"
+                ? `If you book, the ${travelPoliciesFor(service).map((slug) => (slug == "travel-insurance" ? "" : slug.replace(/-/g, " "))).filter(Boolean)[0] ?? "travel"} terms, our Terms and Conditions, Payment, Cancellation and Refund policies apply - you accept them before you confirm a booking.`
+                : undefined
+          }
+        />
       </div>
 
       {error ? (

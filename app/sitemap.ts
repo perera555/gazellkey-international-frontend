@@ -30,6 +30,11 @@ const PAGES: [path: string, change: "daily" | "weekly" | "monthly", priority: nu
   ["/world-time", "daily", 0.4],
   ["/contact", "monthly", 0.6],
   ["/guide", "monthly", 0.4],
+  ["/policies", "monthly", 0.4],
+  ...[
+    "terms", "privacy", "cookies", "payment", "cancellation", "refund", "flight-booking", "hotel-reservation",
+    "tour-package", "visa-disclaimer", "travel-insurance", "complaints", "copyright", "data-protection",
+  ].map((slug): [string, "monthly", number] => [`/policies/${slug}`, "monthly", 0.3]),
 ];
 
 type Listed = { slug?: string; sku?: string; updatedAt?: string };

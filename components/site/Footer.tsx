@@ -7,6 +7,8 @@ import ContactLines from "@/components/site/ContactLines";
 import { SOCIAL_LABELS, socialProfiles } from "@/lib/social";
 import { Lang } from "@/lib/i18n";
 import { apiGet } from "@/lib/api";
+import CookieSettingsButton from "@/components/legal/CookieSettingsButton";
+import { FOOTER_POLICIES, POLICY_TITLES } from "@/lib/policies";
 
 // Link to our previous website. Management shows or hides it in the admin
 // (Website > Show / hide on website); hidden = not on the website at all.
@@ -110,6 +112,18 @@ export default async function Footer() {
               <Link key={page.href} href={page.href} className={link}>{page.label}</Link>
             ))}
           </div>
+        </nav>
+
+        {/* policies: on every screen size (phones too), as customers must find them */}
+        <nav className="mt-4 flex flex-wrap items-center gap-x-0.5 border-t border-white/10 pt-4 sm:mt-1 sm:border-0 sm:pt-0" aria-label="Policies">
+          <h3 className="eyebrow mr-2 w-full sm:w-auto">Policies</h3>
+          {FOOTER_POLICIES.map((slug) => (
+            <Link key={slug} href={`/policies/${slug}`} className={link}>
+              {POLICY_TITLES[slug].replace(/ Policy$/, "").replace(" and Dispute Resolution", "")}
+            </Link>
+          ))}
+          <Link href="/policies" className={`${link} font-semibold text-gold-400`}>All policies →</Link>
+          <CookieSettingsButton className={link} />
         </nav>
       </div>
 

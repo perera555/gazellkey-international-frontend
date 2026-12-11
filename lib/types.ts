@@ -213,6 +213,7 @@ export interface MyQuotation {
   notes: string | null;
   createdAt: string;
   items: LineItem[];
+  enquiry?: { serviceType: string | null } | null; // decides which booking policy applies
 }
 
 export interface MyOrder {

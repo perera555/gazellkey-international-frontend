@@ -7,6 +7,7 @@ import TopBar from "@/components/ads/TopBar";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import ChatWidget from "@/components/chat/ChatWidget";
 import Toasts from "@/components/site/Toasts";
+import CookieConsent from "@/components/legal/CookieConsent";
 import SinglishKeyboard from "@/components/site/SinglishKeyboard";
 import { HOME_HERO_IMAGE } from "@/lib/media";
 import { COMPANY, SEARCH_INDEXING, SITE_URL, socialProfiles, WHATSAPP_NUMBER } from "@/lib/social";
@@ -138,6 +139,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <ChatWidget raised={WHATSAPP_NUMBER != ""} />
         {/* pop-up messages (react-hot-toast) for every page */}
         <Toasts />
+        <CookieConsent />
         {/* type Sinhala with English letters in any text box (on by itself in Sinhala) */}
         <SinglishKeyboard lang={lang} />
       </body>

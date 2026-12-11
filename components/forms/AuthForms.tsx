@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { apiRequest } from "@/lib/api-client";
 import PasswordInput from "@/components/forms/PasswordInput";
+import PolicyConsent from "@/components/legal/PolicyConsent";
+import { CONSENT_SETS } from "@/lib/policies";
 
 const STAFF_ROLES = ["STAFF", "FINANCE", "ADMIN"];
 
@@ -105,6 +107,7 @@ export function RegisterForm({ next }: { next?: string }) {
   const router = useRouter();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [accepted, setAccepted] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -122,6 +125,7 @@ export function RegisterForm({ next }: { next?: string }) {
       email: form.get("email"),
       phone: phone || undefined,
       password: form.get("password"),
+      acceptTerms: accepted,
     });
     if (!result.ok) {
       setSending(false);
@@ -183,6 +187,15 @@ export function RegisterForm({ next }: { next?: string }) {
           </span>
         </span>
       </p>
+      <div className="sm:col-span-2">
+        <PolicyConsent
+          id="register-consent"
+          slugs={CONSENT_SETS.REGISTER}
+          checked={accepted}
+          onChange={setAccepted}
+          note="Signing up with Google instead? The same Terms and Conditions and Privacy Policy apply."
+        />
+      </div>
       {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-2" role="alert">{error}</p> : null}
       <button type="submit" disabled={sending} className="btn-navy w-full sm:col-span-2">
         {sending ? "Creating account..." : "Create account"}
