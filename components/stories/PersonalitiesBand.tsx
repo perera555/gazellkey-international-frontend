@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Tilt from "@/components/site/Tilt";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import { Lang } from "@/lib/i18n";
 import { SuccessStory } from "@/lib/success-stories";
 
@@ -39,7 +39,7 @@ const COPY: Record<Lang, { eyebrow: string; title: string; text: string; all: st
 };
 
 export default async function PersonalitiesBand({ lang, showAllLink = true }: { lang: Lang; showAllLink?: boolean }) {
-  const result = await apiGetBody<{ data: SuccessStory[] }>(
+  const result = await apiGetBodyPublic<{ data: SuccessStory[] }>(
     "/api/success-stories?featured=true&pageSize=12",
   );
   const people = result.ok ? result.body.data : [];

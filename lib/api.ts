@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { unstable_cache } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { Pagination } from "@/lib/types";
 
@@ -110,4 +111,46 @@ export function toQuery(
   }
   const text = query.toString();
   return text ? `?${text}` : "";
+}
+
+// ── Saved copies of public data (home page bands, banners) ──
+// The website keeps the last good answer for 5 minutes and refreshes it in
+// the background, so visitors get the page at once even while the free
+// database is waking up. A failed answer is never saved: the last good copy
+// stays. No cookie is sent - only use these for data that is the same for
+// every visitor (published items).
+const PUBLIC_CACHE_SECONDS = 300;
+
+const cachedPublicBody = unstable_cache(
+  async (path: string) => {
+    const response = await fetch(`${API_URL}${path}`, { signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) {
+      throw new Error(`API ${response.status} for ${path}`); // not saved
+    }
+    return response.json();
+  },
+  ["public-api-v1"],
+  { revalidate: PUBLIC_CACHE_SECONDS },
+);
+
+// Like apiGet, from the saved copy. Nothing saved yet and the API fails:
+// falls back to apiGet (which tries again twice).
+export async function apiGetPublic<T>(path: string): Promise<ApiResult<T>> {
+  try {
+    const body = await cachedPublicBody(path);
+    return { ok: true, data: body.data, pagination: body.pagination };
+  } catch {
+    return apiGet<T>(path);
+  }
+}
+
+// Like apiGetBody, from the saved copy
+export async function apiGetBodyPublic<B>(
+  path: string,
+): Promise<{ ok: true; body: B } | { ok: false; status: number; message: string }> {
+  try {
+    return { ok: true, body: (await cachedPublicBody(path)) as B };
+  } catch {
+    return apiGetBody<B>(path);
+  }
 }

@@ -6,7 +6,7 @@ import BusinessShowcase from "@/components/site/BusinessShowcase";
 import GallerySection from "@/components/site/GallerySection";
 import StaffTripsBand from "@/components/site/StaffTripsBand";
 import HomeSpotlight, { WhyGazellekey } from "@/components/site/HomeSpotlight";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import HeroSearch from "@/components/site/HeroSearch";
 import PersonalitiesBand from "@/components/stories/PersonalitiesBand";
 import SuccessStoriesBand from "@/components/stories/SuccessStoriesBand";
@@ -16,7 +16,7 @@ import WorldTimeStrip from "@/components/site/WorldTimeStrip";
 import { getWorldClockData } from "@/lib/world-clock";
 import ItemCard from "@/components/site/ItemCard";
 import PhotoTile from "@/components/site/PhotoTile";
-import { apiGet } from "@/lib/api";
+import { apiGetPublic } from "@/lib/api";
 import { mergePlaces, TravelPlaces } from "@/lib/places";
 import { DIVISIONS, labelOf, EVENT_TYPES, GEM_CHIPS } from "@/lib/divisions";
 import { formatDateRange, priceLabel } from "@/lib/format";
@@ -42,17 +42,17 @@ export default async function HomePage() {
   // Hero text is editable by staff (content key "home.hero"); fall back to the default
   const [{ lang }, hero, events, tours, gems, places] = await Promise.all([
     getDictionary(),
-    apiGet<ContentBlock>("/api/content/home.hero"),
+    apiGetPublic<ContentBlock>("/api/content/home.hero"),
     // status=PUBLISHED: signed-in staff would otherwise also get drafts
-    apiGet<EventItem[]>("/api/events?pageSize=3&status=PUBLISHED"),
-    apiGet<Tour[]>("/api/travel/tours?pageSize=3&status=PUBLISHED"),
-    apiGet<GemItem[]>("/api/gems?pageSize=4&status=PUBLISHED"),
-    apiGet<TravelPlaces>("/api/travel/places"), // country -> place lists for the search
+    apiGetPublic<EventItem[]>("/api/events?pageSize=3&status=PUBLISHED"),
+    apiGetPublic<Tour[]>("/api/travel/tours?pageSize=3&status=PUBLISHED"),
+    apiGetPublic<GemItem[]>("/api/gems?pageSize=4&status=PUBLISHED"),
+    apiGetPublic<TravelPlaces>("/api/travel/places"), // country -> place lists for the search
   ]);
   // live numbers for the spotlight band
   const [openJobs, fertilizer, worldClock, homeBanners] = await Promise.all([
-    apiGet<{ country: string }[]>("/api/jobs/vacancies?view=public&pageSize=100"),
-    apiGetBody<{ data: { price: number; currency: string }[] }>("/api/shop/catalogue?category=Fertilizer&sort=price-asc&pageSize=1"),
+    apiGetPublic<{ country: string }[]>("/api/jobs/vacancies?view=public&pageSize=100"),
+    apiGetBodyPublic<{ data: { price: number; currency: string }[] }>("/api/shop/catalogue?category=Fertilizer&sort=price-asc&pageSize=1"),
     getWorldClockData(), // live clocks + weather band under the hero
     getBanners("HOME_SLIDER"), // offers and ads from the admin
   ]);

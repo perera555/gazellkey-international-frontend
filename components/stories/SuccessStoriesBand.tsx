@@ -1,13 +1,13 @@
 import Link from "next/link";
 import StoryCard from "@/components/stories/StoryCard";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import { SITE_URL } from "@/lib/social";
 import { SuccessStory } from "@/lib/success-stories";
 
 // Highlight band (home page and Work visa page): the latest visa success
 // stories. Shows an invitation to share when there are none yet.
 export default async function SuccessStoriesBand() {
-  const result = await apiGetBody<{ data: SuccessStory[]; pagination?: { totalCount: number } }>("/api/success-stories?pageSize=3");
+  const result = await apiGetBodyPublic<{ data: SuccessStory[]; pagination?: { totalCount: number } }>("/api/success-stories?pageSize=3");
   const stories = result.ok ? result.body.data : [];
   const total = result.ok ? (result.body.pagination?.totalCount ?? stories.length) : 0;
 

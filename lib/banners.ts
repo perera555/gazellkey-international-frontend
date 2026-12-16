@@ -1,5 +1,5 @@
 import "server-only";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 
 // Ads & banners staff add in the admin (backend: /api/banners). The API only
 // returns published banners that are showing now (start / end dates).
@@ -15,7 +15,7 @@ export type Banner = {
 };
 
 export async function getBanners(placement: Banner["placement"]): Promise<Banner[]> {
-  const result = await apiGetBody<{ data: Banner[] }>(`/api/banners?placement=${placement}&pageSize=10`);
+  const result = await apiGetBodyPublic<{ data: Banner[] }>(`/api/banners?placement=${placement}&pageSize=10`);
   return result.ok ? result.body.data : [];
 }
 

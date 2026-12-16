@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ReviewsMover from "@/components/site/ReviewsMover";
 import Stars from "@/components/site/Stars";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import { Lang } from "@/lib/i18n";
 import { REVIEW_WORDS } from "@/lib/review-words";
 import { Review, ReviewSummary } from "@/lib/types";
@@ -10,7 +10,7 @@ import { Review, ReviewSummary } from "@/lib/types";
 // summary and every review (customers' own and the ones staff added from
 // Facebook, Google and the old website) gliding across the screen.
 export default async function ReviewsBand({ lang }: { lang: Lang }) {
-  const result = await apiGetBody<{ data: Review[]; summary: ReviewSummary }>("/api/reviews?pageSize=40");
+  const result = await apiGetBodyPublic<{ data: Review[]; summary: ReviewSummary }>("/api/reviews?pageSize=40");
   if (!result.ok || result.body.data.length == 0) {
     return null;
   }

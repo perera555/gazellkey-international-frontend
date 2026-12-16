@@ -1,6 +1,6 @@
 import Link from "next/link";
 import GalleryMover from "@/components/site/GalleryMover";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import { Lang } from "@/lib/i18n";
 import { GalleryPhoto } from "@/lib/types";
 
@@ -34,7 +34,7 @@ const COPY: Record<Lang, { eyebrow: string; title: string; text: string; button:
 };
 
 export default async function StaffTripsBand({ lang }: { lang: Lang }) {
-  const result = await apiGetBody<{ data: GalleryPhoto[] }>("/api/gallery?division=TRAVEL&album=STAFF_TRIP,COMPANY_VISIT&pageSize=40");
+  const result = await apiGetBodyPublic<{ data: GalleryPhoto[] }>("/api/gallery?division=TRAVEL&album=STAFF_TRIP,COMPANY_VISIT&pageSize=40");
   const photos = result.ok ? result.body.data : [];
   if (photos.length == 0) {
     return null;

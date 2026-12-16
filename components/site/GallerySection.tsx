@@ -1,6 +1,6 @@
 import Link from "next/link";
 import GalleryMover from "@/components/site/GalleryMover";
-import { apiGetBody } from "@/lib/api";
+import { apiGetBodyPublic } from "@/lib/api";
 import { GalleryPhoto } from "@/lib/types";
 
 type PlaceCount = { country: string | null; place: string | null; count: number };
@@ -14,7 +14,7 @@ export default async function GallerySection({
   heading?: string;
   text?: string;
 }) {
-  const result = await apiGetBody<{ data: GalleryPhoto[]; places?: PlaceCount[] }>("/api/gallery?division=TRAVEL&pageSize=60");
+  const result = await apiGetBodyPublic<{ data: GalleryPhoto[]; places?: PlaceCount[] }>("/api/gallery?division=TRAVEL&pageSize=60");
   if (!result.ok || result.body.data.length == 0) {
     return null;
   }
