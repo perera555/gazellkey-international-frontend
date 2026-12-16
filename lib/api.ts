@@ -11,23 +11,40 @@ export type ApiResult<T> =
 
 // Calls a backend route from a server component, passing on the visitor's
 // cookie (if any) so signed-in users get their own view. Returns the raw body.
+// The free database sleeps when nobody visits for a few minutes; the first
+// requests while it wakes up can fail (500/503) or not answer. Try again up
+// to twice so a home page section is not left out for that visit.
+const RETRY_DELAYS_MS = [400, 1200];
+
 export async function apiFetch(path: string) {
   const cookieStore = await cookies();
-  try {
-    const response = await fetch(`${API_URL}${path}`, {
-      headers: { cookie: cookieStore.toString() },
-      cache: "no-store",
-    });
-    const body = await response.json().catch(() => ({}));
-    return { status: response.status, ok: response.ok, body: body };
-  } catch {
-    return {
-      status: 0,
-      ok: false,
-      body: {
-        message: `Cannot reach the API at ${API_URL}. Is the backend running?`,
-      },
-    };
+  const cookie = cookieStore.toString();
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const response = await fetch(`${API_URL}${path}`, {
+        headers: { cookie: cookie },
+        cache: "no-store",
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (response.status >= 500 && attempt < RETRY_DELAYS_MS.length) {
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+        continue;
+      }
+      const body = await response.json().catch(() => ({}));
+      return { status: response.status, ok: response.ok, body: body };
+    } catch {
+      if (attempt < RETRY_DELAYS_MS.length) {
+        await new Promise((resolve) => setTimeout(resolve, RETRY_DELAYS_MS[attempt]));
+        continue;
+      }
+      return {
+        status: 0,
+        ok: false,
+        body: {
+          message: `Cannot reach the API at ${API_URL}. Is the backend running?`,
+        },
+      };
+    }
   }
 }
 
