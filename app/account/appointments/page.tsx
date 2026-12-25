@@ -95,7 +95,10 @@ function AppointmentCard({ appointment, upcoming }: { appointment: MyAppointment
                 {formatOfficeClock(appointment.endAt)} (Sri Lanka time)
               </p>
             </div>
-            <StatusBadge value={appointment.status} />
+            <StatusBadge
+              value={appointment.status}
+              label={appointment.status == "REQUESTED" ? "Pending approval" : undefined}
+            />
           </div>
 
           <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
@@ -122,7 +125,7 @@ function AppointmentCard({ appointment, upcoming }: { appointment: MyAppointment
 
           {appointment.status == "REQUESTED" && upcoming ? (
             <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-900">
-              Waiting for our team to confirm this time. We will email you.
+              Not confirmed yet: our team still has to approve this time. We will email you.
             </p>
           ) : null}
           {appointment.cancelReason ? (

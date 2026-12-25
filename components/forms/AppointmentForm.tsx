@@ -166,7 +166,7 @@ export default function AppointmentForm(props: Props) {
           </p>
         ) : null}
         <p className="mx-auto mt-4 max-w-md text-sm text-emerald-800">
-          We will email you as soon as our team confirms the time. The confirmation has a button to add it to
+          This is a request, not a confirmation yet. We will email you as soon as our team approves the time. The confirmation has a button to add it to
           your Google Calendar.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

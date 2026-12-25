@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   "Pick a division, a free time and how you would like to meet.",
-  "Our team confirms the time by email - usually within a few hours.",
+  "Our team approves your request and confirms it by email - usually within a few hours.",
   "Add it to your Google Calendar with one click and we will see you then.",
 ];
 

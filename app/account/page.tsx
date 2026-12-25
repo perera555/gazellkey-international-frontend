@@ -55,7 +55,7 @@ export default async function AccountOverviewPage() {
               {formatOfficeDay(next.startAt)}, {formatOfficeClock(next.startAt)}
             </p>
             <p className="text-sm text-slate-600">
-              {next.subject} · {modeLabel(next.mode)} · <StatusBadge value={next.status} />
+              {next.subject} · {modeLabel(next.mode)} · <StatusBadge value={next.status} label={next.status == "REQUESTED" ? "Pending approval" : undefined} />
             </p>
           </div>
           <div className="flex flex-wrap gap-2">

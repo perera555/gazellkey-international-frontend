@@ -450,7 +450,7 @@ export interface MyAppointment {
   mode: AppointmentMode;
   startAt: string;
   endAt: string;
-  status: "REQUESTED" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NO_SHOW";
+  status: "REQUESTED" | "CONFIRMED" | "REJECTED" | "COMPLETED" | "CANCELLED" | "NO_SHOW";
   location: string | null;
   meetingLink: string | null;
   cancelReason: string | null;
