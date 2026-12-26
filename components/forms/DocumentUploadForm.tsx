@@ -1,12 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { DragEvent, FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { formatFileSize } from "@/lib/format";
+import { shrinkImage } from "@/lib/shrink-image";
 
-const MAX_SIZE = 10 * 1024 * 1024; // same limit as the API (lib/storage.ts)
+// The API allows 10 MB, but the hosting refuses requests over about 4.5 MB
+const MAX_SIZE = 4 * 1024 * 1024;
 const ACCEPTED = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+
+// A payment slip belongs to a payment: only there does our administrator get it
+// for approval. Choosing it here shows the way instead of uploading.
+const PAYMENT_SLIP = "PAYMENT_SLIP";
 
 // Document types a customer can send us. The backend keeps the ones marked
 // `check` waiting until an admin approves them (APPROVAL_REQUIRED_TYPES).
@@ -16,7 +23,8 @@ const TYPES: { value: string; label: string; check?: boolean }[] = [
   { value: "TICKET", label: "Air ticket" },
   { value: "ITINERARY", label: "Itinerary / travel plan" },
   { value: "INSURANCE_POLICY", label: "Insurance policy" },
-  { value: "INVOICE", label: "Invoice / payment slip" },
+  { value: PAYMENT_SLIP, label: "Payment slip (bank transfer)" },
+  { value: "INVOICE", label: "Invoice" },
   { value: "CERTIFICATE", label: "Certificate (gem, business ...)", check: true },
   { value: "VALUATION", label: "Valuation report", check: true },
   { value: "OWNERSHIP", label: "Ownership / registration papers", check: true },
@@ -43,15 +51,18 @@ export default function DocumentUploadForm({ targets }: { targets: UploadTarget[
 
   const chosenType = TYPES.find((each) => each.value == type);
 
-  function choose(picked: File | undefined) {
+  async function choose(original: File | undefined) {
     setMessage(null);
-    if (!picked) return;
+    if (!original) return;
+    // large phone photos are made smaller, still sharp enough to read
+    const tooBig = original.size > MAX_SIZE || !ACCEPTED.includes(original.type);
+    const picked = tooBig && original.type != "application/pdf" ? ((await shrinkImage(original, 2200)) ?? original) : original;
     if (!ACCEPTED.includes(picked.type)) {
       setMessage({ ok: false, text: "Please choose a PDF, JPG, PNG or WEBP file." });
       return;
     }
     if (picked.size > MAX_SIZE) {
-      setMessage({ ok: false, text: "The file is larger than 10 MB." });
+      setMessage({ ok: false, text: "The file is larger than 4 MB. Please send a photo or a smaller PDF." });
       return;
     }
     setFile(picked);
@@ -70,6 +81,7 @@ export default function DocumentUploadForm({ targets }: { targets: UploadTarget[
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage(null);
+    if (type == PAYMENT_SLIP) return; // sent from the payment page
     if (!file) {
       setMessage({ ok: false, text: "Please choose a file to upload." });
       return;
@@ -176,13 +188,13 @@ export default function DocumentUploadForm({ targets }: { targets: UploadTarget[
             <p className="mt-3 font-semibold text-navy-900">
               Drag a file here, or <span className="text-gold-600 underline">browse</span>
             </p>
-            <p className="mt-1 text-xs text-slate-500">PDF, JPG, PNG or WEBP · up to 10 MB · photos from your phone are fine</p>
+            <p className="mt-1 text-xs text-slate-500">PDF, JPG, PNG or WEBP · up to 4 MB · photos from your phone are fine</p>
           </>
         )}
         <input
           ref={picker}
           type="file"
-          accept=".pdf,image/jpeg,image/png,image/webp"
+          accept=".pdf,image/*"
           className="hidden"
           aria-label="Choose a document"
           onChange={(event) => {
@@ -223,6 +235,17 @@ export default function DocumentUploadForm({ targets }: { targets: UploadTarget[
         </div>
       </div>
 
+      {type == PAYMENT_SLIP ? (
+        <div role="status" className="rounded-xl border border-gold-400/60 bg-gold-100/60 px-4 py-4 text-sm text-navy-900">
+          <p className="font-semibold">Payment slips are sent from the Payments page</p>
+          <p className="mt-1 text-slate-700">
+            Open your payment there and press <b>Send slip</b>, so our administrator can check it and release your order.
+            A slip uploaded here would not reach them.
+          </p>
+          <Link href="/account/payments" className="btn-gold btn-sm mt-3">Go to my payments</Link>
+        </div>
+      ) : null}
+
       {chosenType?.check ? (
         <p className="flex gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           <span aria-hidden="true">ⓘ</span>
@@ -253,7 +276,7 @@ export default function DocumentUploadForm({ targets }: { targets: UploadTarget[
           </svg>
           Only you and our team can see your documents.
         </p>
-        <button type="submit" disabled={busy} className="btn-gold">
+        <button type="submit" disabled={busy || type == PAYMENT_SLIP} className="btn-gold">
           {busy ? `Uploading ${progress}%...` : "Upload document"}
         </button>
       </div>

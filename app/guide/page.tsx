@@ -264,7 +264,7 @@ const SECTIONS: Section[] = [
     intro: "Send us passport copies, visa papers, certificates and more - and download the documents we share with you.",
     steps: [
       <>Open <Link href="/account/documents">My account → Documents</Link>.</>,
-      <>In <b>Upload a document</b>, drag a file into the box or click <b>browse</b> (PDF, JPG, PNG or WEBP, up to 10 MB - phone photos are fine).</>,
+      <>In <b>Upload a document</b>, drag a file into the box or click <b>browse</b> (PDF, JPG, PNG or WEBP, up to 4 MB - large phone photos are made smaller for you). Send payment slips from <Link href="/account/payments">Payments</Link>, not here.</>,
       <>Choose the <b>document type</b> and what it is <b>related to</b> (your profile, an enquiry, an appointment or an order), then click <b>Upload document</b>.</>,
       <>Passports, visa papers, certificates, permits and ownership papers are checked by our team first. The list shows <b>Waiting for approval</b>, <b>Approved</b>, or <b>Not accepted</b> with a note.</>,
       <>Tickets, itineraries, invoices and certificates we send you appear in the same list - click <b>Download</b>.</>,

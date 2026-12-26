@@ -13,6 +13,28 @@ export const metadata: Metadata = { title: "Payments" };
 // Payments that have a receipt (GET /api/payments/{id}/receipt)
 const RECEIPT_STATUSES = ["PAID", "PARTIALLY_REFUNDED", "REFUNDED"];
 
+// A slip can only be sent for an order, so say how to get one
+function NoPayments() {
+  return (
+    <div className="card p-6 sm:p-8">
+      <h2 className="text-lg font-semibold text-navy-900">No payments yet</h2>
+      <p className="mt-1 text-sm text-slate-600">Want to send a payment slip? Place your order first, then the payment appears here:</p>
+      <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-700">
+        <li>Add an item to your cart and open the cart.</li>
+        <li>Choose <b>Bank transfer</b> and press <b>Place order</b>. You will see our bank details.</li>
+        <li>Pay at your bank, then come back to this page and press <b>Send slip</b>.</li>
+      </ol>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/shop" className="btn-gold btn-sm">Go to the shop</Link>
+        <Link href="/cart" className="btn-outline btn-sm">Open my cart</Link>
+      </div>
+      <p className="mt-4 text-xs text-slate-500">
+        Paid for something you arranged with our team? <Link href="/contact" className="underline">Contact us</Link> and we will add the payment.
+      </p>
+    </div>
+  );
+}
+
 export default async function MyPaymentsPage({ searchParams }: PageProps<"/account/payments">) {
   const params = await searchParams;
   const payments = await apiGetMine<MyPayment[]>(
@@ -28,6 +50,8 @@ export default async function MyPaymentsPage({ searchParams }: PageProps<"/accou
       />
       {!payments.ok ? (
         <ErrorNote message={payments.message} />
+      ) : payments.data.length == 0 && !params.pageNumber ? (
+        <NoPayments />
       ) : (
         <>
           <AccountTable
