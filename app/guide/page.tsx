@@ -159,7 +159,7 @@ const SECTIONS: Section[] = [
       <>Your order appears under <Link href="/account/orders">My account → Orders &amp; bookings</Link> straight away.</>,
     ],
     tips: [
-      "Card checkouts not paid within 1 hour are released. For a bank transfer, pay within 3 days using the CHK reference - we hold your items until then.",
+      "Card checkouts not paid within 1 hour are released. For a bank transfer, pay within 3 days using the CHK reference and upload your payment slip - we hold your items until then.",
       "Prices in different currencies are paid separately - the cart shows one total per currency.",
       "Card details are never entered on our website, only on the payment provider's secure page.",
       "Only customer accounts can buy online. If you see a message about a staff account, sign out and sign in with your customer account.",
@@ -241,7 +241,7 @@ const SECTIONS: Section[] = [
     intro: "Every booking and purchase is listed in your account.",
     steps: [
       <><Link href="/account/orders">Orders &amp; bookings</Link> shows each order, what you have paid, and live shipping milestones for deliveries.</>,
-      <><Link href="/account/payments">Payments</Link>: card payments are confirmed straight away. Bank transfers show as <b>pending</b> until our finance team confirms them.</>,
+      <><Link href="/account/payments">Payments</Link>: card payments are confirmed straight away. For a bank transfer, press <b>Send slip</b> and upload your payment slip. It shows as <b>pending</b> until our administrator approves it.</>,
       <>Click <b>Receipt</b> next to any confirmed payment to download it.</>,
     ],
   },
@@ -354,7 +354,7 @@ const FAQ: [string, ReactNode][] = [
   ["Does it cost anything to create an account or book an appointment?", "No, both are free and there is no obligation."],
   ["How quickly will you reply?", "We reply to every enquiry, usually within one working day. Appointments are usually confirmed within a few hours."],
   ["Is it safe to pay by card?", "Yes. You enter your card on the payment provider's secure page - card numbers never reach our website."],
-  ["My bank transfer still says pending.", "Our finance team confirms bank transfers by hand. This can take up to one working day after the money arrives."],
+  ["My bank transfer still says pending.", "Upload your payment slip under My account > Payments. Our administrator checks each transfer by hand, which can take up to one working day after the money arrives."],
   ["My uploaded document says “Not accepted”.", "Read the note under it - it says what was wrong. Upload a new, clearer copy."],
   ["Why does an item say “Price on request”?", "Its price depends on quantity, options or delivery. Send an enquiry from the item page and we reply with a quotation."],
   ["How long are my items held?", "Card checkout: 1 hour. Bank transfer: 3 days. Rentals: from the moment our team confirms your booking."],

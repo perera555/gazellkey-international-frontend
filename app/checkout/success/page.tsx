@@ -7,9 +7,9 @@ import StatusBadge from "@/components/site/StatusBadge";
 import { apiGetMine } from "@/lib/api";
 import { cartKey } from "@/lib/cart";
 import { DIVISIONS } from "@/lib/divisions";
-import CopyValue from "@/components/shop/CopyValue";
+import BankTransferPanel from "@/components/shop/BankTransferPanel";
 import { formatDate, formatMoney, param } from "@/lib/format";
-import { BankTransferDetails, CheckoutResult } from "@/lib/types";
+import { CheckoutResult, MyBankTransfer } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Thank you" };
 
@@ -24,12 +24,20 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps<"/
     thisPage,
   );
 
+  const transfer =
+    result.ok && result.data.paymentMethod == "BANK_TRANSFER"
+      ? await apiGetMine<MyBankTransfer>(`/api/bank-transfers/${result.data.orders[0].paymentId}/slip`, thisPage)
+      : null;
+  const slipSent = transfer?.ok == true && transfer.data.status == "PENDING" && transfer.data.slip != null;
+
   const heading = !result.ok
     ? "Checkout"
     : result.data.status == "PAID"
       ? "Thank you for your order"
       : result.data.bankTransfer
-        ? "Order placed - please transfer the payment"
+        ? slipSent
+          ? "Payment slip received"
+          : "Order placed - please transfer the payment"
         : result.data.status == "PENDING"
           ? "We are confirming your payment"
           : "Payment not completed";
@@ -42,7 +50,7 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps<"/
           {!result.ok ? (
             <ErrorNote message={result.message} />
           ) : (
-            <Result result={result.data} thisPage={thisPage} />
+            <Result result={result.data} thisPage={thisPage} transfer={transfer?.ok ? transfer.data : null} slipSent={slipSent} />
           )}
         </div>
       </div>
@@ -50,7 +58,17 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps<"/
   );
 }
 
-function Result({ result, thisPage }: { result: CheckoutResult; thisPage: string }) {
+function Result({
+  result,
+  thisPage,
+  transfer,
+  slipSent,
+}: {
+  result: CheckoutResult;
+  thisPage: string;
+  transfer: MyBankTransfer | null;
+  slipSent: boolean;
+}) {
   const purchased = result.orders.flatMap((order) =>
     order.items
       .filter((item) => item.itemType && item.itemId)
@@ -63,7 +81,7 @@ function Result({ result, thisPage }: { result: CheckoutResult; thisPage: string
       {/* the order is placed: bought items leave the cart */}
       {result.status == "PAID" || bank ? <ClearPurchased keys={purchased} /> : null}
 
-      {bank ? <BankTransferBox result={result} bank={bank} /> : null}
+      {transfer ? <BankTransferPanel transfer={transfer} /> : null}
 
       <div className="card p-6">
         {result.status == "PAID" ? (
@@ -72,11 +90,16 @@ function Result({ result, thisPage }: { result: CheckoutResult; thisPage: string
             <strong className="text-navy-900">{formatMoney(result.total, result.currency)}</strong>. A
             confirmation email is on its way and our team will contact you about delivery.
           </p>
+        ) : slipSent ? (
+          <p className="text-slate-700">
+            Your items are held for you. As soon as our administrator approves the payment, your order
+            is confirmed and your receipt is ready under Payments.
+          </p>
         ) : bank ? (
           <p className="text-slate-700">
-            We have emailed you these bank details too. Your items are held for you until{" "}
-            <strong className="text-navy-900">{formatDate(bank.payBefore)}</strong>. When the money
-            arrives we confirm your order and your receipt is ready under Payments.
+            Your items are held for you until{" "}
+            <strong className="text-navy-900">{formatDate(transfer?.payBefore ?? bank.payBefore)}</strong>. You can also
+            send the slip later: open Payments in your account.
           </p>
         ) : result.status == "PENDING" ? (
           <p className="text-slate-700">
@@ -133,51 +156,5 @@ function Result({ result, thisPage }: { result: CheckoutResult; thisPage: string
         <Link href="/account/payments" className="btn-outline">Payments & receipts</Link>
       </div>
     </>
-  );
-}
-
-// Our bank account, each detail on its own line with a Copy button
-function BankTransferBox({ result, bank }: { result: CheckoutResult; bank: BankTransferDetails }) {
-  const rows: [string, string | null][] = [
-    ["Account name", bank.accountName],
-    ["Account number", bank.accountNumber],
-    ["Bank", bank.bankName],
-    ["Branch", bank.branch],
-    ["SWIFT / BIC code (transfers from abroad)", bank.swiftCode],
-    ["Bank address", bank.bankAddress],
-  ];
-
-  return (
-    <section className="card overflow-hidden">
-      <span className="block h-1.5 bg-gold-500" />
-      <div className="p-6">
-        <h2 className="text-lg font-bold text-navy-900">Bank transfer details</h2>
-        <div className="mt-4 grid gap-3 rounded-xl bg-navy-50 p-4 sm:grid-cols-2">
-          <div>
-            <p className="text-xs text-slate-500">Amount to pay</p>
-            <p className="text-2xl font-bold text-navy-900">{formatMoney(result.total, result.currency)}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-500">Pay before</p>
-            <p className="text-lg font-semibold text-navy-900">{formatDate(bank.payBefore)}</p>
-          </div>
-        </div>
-
-        <dl className="mt-4 divide-y divide-slate-100">
-          {rows
-            .filter((row): row is [string, string] => Boolean(row[1]))
-            .map(([label, value]) => (
-              <CopyValue key={label} label={label} value={value} />
-            ))}
-          <CopyValue label="Payment reference (write this on the transfer)" value={result.checkoutReference} />
-        </dl>
-
-        {bank.note ? <p className="mt-4 text-sm whitespace-pre-line text-slate-700">{bank.note}</p> : null}
-        <p className="mt-4 rounded-lg border border-gold-400/40 bg-gold-100 px-3 py-2 text-sm text-navy-900">
-          Please use the payment reference above so we can match your transfer. International
-          transfers can take 2-5 working days; bank charges are paid by the sender.
-        </p>
-      </div>
-    </section>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import AccountTable, { AccountHeading } from "@/components/account/AccountTable";
 import ErrorNote from "@/components/site/ErrorNote";
 import Pagination from "@/components/site/Pagination";
@@ -23,7 +24,7 @@ export default async function MyPaymentsPage({ searchParams }: PageProps<"/accou
     <>
       <AccountHeading
         title="My payments"
-        text="Card payments are confirmed straight away. Bank transfers show as pending until our finance team confirms them. Download a receipt for any confirmed payment."
+        text="Card payments are confirmed straight away. For a bank transfer, send us your payment slip; it shows as pending until our administrator approves it. Download a receipt for any confirmed payment."
       />
       {!payments.ok ? (
         <ErrorNote message={payments.message} />
@@ -38,6 +39,18 @@ export default async function MyPaymentsPage({ searchParams }: PageProps<"/accou
               { header: "Amount", cell: (row) => formatMoney(row.amount, row.currency), className: "whitespace-nowrap" },
               { header: "Method", cell: (row) => humanize(row.method) },
               { header: "Status", cell: (row) => <StatusBadge value={row.status} /> },
+              {
+                header: "Payment slip",
+                cell: (row) =>
+                  row.method != "BANK_TRANSFER" || row.provider || row.status == "FAILED" ? null : (
+                    <Link
+                      href={`/account/payments/${row.id}`}
+                      className={`${row.status == "REJECTED" || (row.status == "PENDING" && !row.slipDocumentId) ? "btn-gold" : "btn-outline"} btn-sm whitespace-nowrap`}
+                    >
+                      {row.status == "REJECTED" ? "Send a new slip" : row.status == "PENDING" && !row.slipDocumentId ? "Send slip" : "Details"}
+                    </Link>
+                  ),
+              },
               { header: "Date", cell: (row) => formatDate(row.paidAt ?? row.createdAt), className: "whitespace-nowrap" },
               {
                 header: "Receipt",

@@ -226,6 +226,7 @@ export interface MyOrder {
   amountPaid: string;
   createdAt: string;
   items: LineItem[];
+  payments?: { id: string; method: string; provider: string | null; status: string; slipDocumentId: string | null; rejectionReason: string | null }[];
   shipments: {
     id: string;
     reference: string;
@@ -254,9 +255,28 @@ export interface MyPayment {
   currency: string;
   method: string;
   status: string;
+  provider: string | null;
+  slipDocumentId: string | null;
   paidAt: string | null;
   createdAt: string;
   order: { reference: string };
+}
+
+// GET /api/bank-transfers/{paymentId}/slip: what to pay, and where the slip stands
+export interface MyBankTransfer {
+  paymentId: string;
+  reference: string; // to write on the transfer
+  status: string;
+  amount: number;
+  currency: string;
+  orders: { reference: string; status: string; paymentId: string; paymentStatus: string }[];
+  slip: { documentId: string; fileName: string; submittedAt: string; transferDate: string } | null;
+  rejectionReason: string | null;
+  approvedAt: string | null;
+  canSubmit: boolean;
+  problem: string | null; // why no slip can be sent now
+  payBefore: string | null;
+  bank: Omit<BankTransferDetails, "payBefore"> | null;
 }
 
 export type ShopPaymentMethod = "PAYHERE" | "STRIPE" | "BANK_TRANSFER";

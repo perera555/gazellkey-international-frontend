@@ -49,6 +49,33 @@ const STATUS_HELP: Record<string, string> = {
   CANCELLED: "Cancelled: see Requests for any refund due under the Refund Policy.",
 };
 
+// Where the bank transfer of this order stands, and what to do next
+function TransferNote({ order }: { order: MyOrder }) {
+  const payment = order.payments?.find((each) => each.method == "BANK_TRANSFER" && !each.provider);
+  if (!payment || order.status == "CANCELLED") {
+    return null;
+  }
+  if (payment.status == "PAID" && order.status == "CONFIRMED") {
+    return (
+      <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-900">
+        <b>Payment Approved!</b> Your payment has been verified and your purchased service is now available.
+      </p>
+    );
+  }
+  if (payment.status == "PENDING" && payment.slipDocumentId) {
+    return <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Payment slip submitted. Awaiting admin approval.</p>;
+  }
+  if (payment.status != "PENDING" && payment.status != "REJECTED") {
+    return null;
+  }
+  return (
+    <div className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm ${payment.status == "REJECTED" ? "bg-red-50 text-red-900" : "bg-gold-100 text-navy-900"}`}>
+      <span>{payment.status == "REJECTED" ? `Payment slip not accepted: ${payment.rejectionReason}` : "Pay by bank transfer, then send us your payment slip."}</span>
+      <Link href={`/account/payments/${payment.id}`} className="btn-gold btn-sm">{payment.status == "REJECTED" ? "Send a new slip" : "Send payment slip"}</Link>
+    </div>
+  );
+}
+
 function OrderCard({ order }: { order: MyOrder }) {
   const money = (value: string) => formatMoney(value, order.currency);
   const balance = Number(order.total) - Number(order.amountPaid);
@@ -86,6 +113,7 @@ function OrderCard({ order }: { order: MyOrder }) {
             <div><dt className="inline text-slate-500">Balance due </dt><dd className="inline font-semibold text-navy-900">{money(String(balance))}</dd></div>
           ) : null}
         </dl>
+        <TransferNote order={order} />
         <p className="mt-3 rounded-lg bg-navy-50 px-3 py-2 text-xs text-slate-600">{STATUS_HELP[order.status] ?? ""}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {order.status != "CANCELLED" && order.status != "COMPLETED" ? (
