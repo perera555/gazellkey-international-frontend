@@ -293,7 +293,7 @@ const SECTIONS: Section[] = [
     intro: "Every account gets a free Gazellekey membership card in your name. Earn points each time you use our services.",
     steps: [
       <>Open <Link href="/account/membership">My account → Membership card</Link>. Your card shows your <b>name</b>, <b>photo</b>, <b>membership number</b> (e.g. GKM-2026-00032), card level and points.</>,
-      <>You <b>earn points automatically</b> when a payment is confirmed: 1 point for every LKR 100 or US$ 3 - shop and fertilizer orders, flight tickets, tours, events, rentals and all our other services.</>,
+      <>You <b>earn points automatically</b> when a payment is confirmed: 1 point for every LKR 100 or US$ 3 (or the same value in another currency) - shop and fertilizer orders, flight tickets, tours, events, rentals and all our other services.</>,
       <>Your card moves up as you earn: <b>Blue</b> (when you join) · <b>Bronze</b> 250 · <b>Silver</b> 1,000 · <b>Gold</b> 2,500 · <b>Platinum</b> 5,000 points earned. The bar shows how many points you need for the next card.</>,
       <>To use your points for a discount or reward, ask our team and quote your membership number. The <b>points history</b> lists everything you earned and used.</>,
       <>Add your photo to the card with <b>Add your photo to the card</b> (it opens Settings).</>,

@@ -127,7 +127,7 @@ export default async function MyMembershipPage({ searchParams }: PageProps<"/acc
           )}
           <ul className="space-y-1.5 border-t border-slate-100 pt-4 text-sm text-slate-600">
             <li>
-              Earn 1 point for every LKR 100 or US$ 3 you pay - shop and fertilizer orders, flight tickets, tours, events,
+              Earn 1 point for every LKR 100 or US$ 3 (or the same value in another currency) you pay - shop and fertilizer orders, flight tickets, tours, events,
               rentals and all our other services.
             </li>
             <li>Use your points for a gift card: 7,500, 10,000 or 20,000 points.</li>
