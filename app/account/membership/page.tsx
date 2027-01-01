@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AccountHeading } from "@/components/account/AccountTable";
+import GiftCards, { GiftCard } from "@/components/account/GiftCards";
 import MembershipCard, { CARD_NAMES, MembershipTier } from "@/components/account/MembershipCard";
 import ErrorNote from "@/components/site/ErrorNote";
 import { apiGetMine } from "@/lib/api";
@@ -20,6 +21,10 @@ type MyMembership = {
   next: { tier: MembershipTier; pointsNeeded: number } | null;
   tiers: { tier: MembershipTier; fromPoints: number }[];
   transactions: { id: string; points: number; reason: string; note: string | null; createdAt: string }[];
+  // missing for a moment while an older API is still running
+  giftCardLevels?: { points: number; value: number }[];
+  availablePoints?: number;
+  giftCards?: GiftCard[];
 };
 
 const TIER_NAMES = CARD_NAMES;
@@ -122,10 +127,10 @@ export default async function MyMembershipPage({ searchParams }: PageProps<"/acc
           )}
           <ul className="space-y-1.5 border-t border-slate-100 pt-4 text-sm text-slate-600">
             <li>
-              Earn 1 point for every US$ 1 (or LKR 300) you pay - shop and fertilizer orders, flight tickets, tours, events,
+              Earn 1 point for every US$ 1 (or LKR 100) you pay - shop and fertilizer orders, flight tickets, tours, events,
               rentals and all our other services.
             </li>
-            <li>Ask our team to use your points for a discount or reward.</li>
+            <li>Use your points for a gift card: 7,500, 10,000 or 20,000 points.</li>
           </ul>
           <ol className="grid grid-cols-5 gap-1.5 text-center text-[0.7rem]">
             {member.tiers.map((level) => (
@@ -140,6 +145,10 @@ export default async function MyMembershipPage({ searchParams }: PageProps<"/acc
           </ol>
         </div>
       </div>
+
+      {member.giftCardLevels ? (
+        <GiftCards levels={member.giftCardLevels} available={member.availablePoints ?? 0} cards={member.giftCards ?? []} />
+      ) : null}
 
       <section className="mt-10">
         <h2 className="text-lg font-semibold text-navy-950">Points history</h2>
