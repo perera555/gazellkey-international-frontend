@@ -22,7 +22,7 @@ import { apiGetPublic } from "@/lib/api";
 import { mergePlaces, TravelPlaces } from "@/lib/places";
 import { DIVISIONS, labelOf, EVENT_TYPES, GEM_CHIPS } from "@/lib/divisions";
 import { formatDateRange, priceLabel } from "@/lib/format";
-import { CATEGORY_IMAGES, DESTINATIONS, fallbackImage, HOME_HERO_IMAGE } from "@/lib/media";
+import { CATEGORY_IMAGES, DESTINATIONS, fallbackImage, homeHeroOfDay } from "@/lib/media";
 import { EventItem, GemItem, Tour } from "@/lib/types";
 import { fill } from "@/lib/i18n";
 import { getDictionary } from "@/lib/i18n-server";
@@ -68,10 +68,10 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: beach photo, title and the tabbed search panel */}
+      {/* Hero: photo of the day, title and the tabbed search panel */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
-          src={HOME_HERO_IMAGE}
+          src={homeHeroOfDay()}
           alt=""
           fill
           preload

@@ -1,9 +1,27 @@
+import { officeDay } from "@/lib/format";
 import { Division } from "@/lib/types";
 
 // Site photography in /public/images (Unsplash licence: free to use commercially).
 // Heroes use these, and so does any catalogue item that has no photo of its own.
 
 export const HOME_HERO_IMAGE = "/images/hero-beach.jpg";
+
+// The home page's big background photo: a different one each day, changing at
+// midnight in Sri Lanka. Add a wide photo to the list to make the round longer.
+const HOME_HERO_PHOTOS = [
+  HOME_HERO_IMAGE,
+  "/images/travel-maldives.jpg",
+  "/images/travel-ella.jpg",
+  "/images/travel-plane.jpg",
+  "/images/travel-sigiriya.jpg",
+  "/images/travel-singapore.jpg",
+  "/images/travel-thailand.jpg",
+];
+
+export function homeHeroOfDay(now = new Date()) {
+  const dayNumber = Date.parse(officeDay(now)) / 86_400_000;
+  return HOME_HERO_PHOTOS[dayNumber % HOME_HERO_PHOTOS.length];
+}
 
 export const DIVISION_IMAGES: Record<Division, string> = {
   TRAVEL: "/images/travel-maldives.jpg",
