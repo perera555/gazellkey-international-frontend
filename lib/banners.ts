@@ -5,7 +5,7 @@ import { apiGetBodyPublic } from "@/lib/api";
 // returns published banners that are showing now (start / end dates).
 export type Banner = {
   id: string;
-  placement: "HOME_SLIDER" | "PAGE_STRIP" | "TOP_BAR";
+  placement: "HOME_SLIDER" | "PAGE_STRIP" | "TOP_BAR" | "HOME_BACKGROUND";
   title: string;
   text: string | null;
   image: string | null;
@@ -14,8 +14,8 @@ export type Banner = {
   sponsor: string | null; // paid ad: "Sponsored · <name>"
 };
 
-export async function getBanners(placement: Banner["placement"]): Promise<Banner[]> {
-  const result = await apiGetBodyPublic<{ data: Banner[] }>(`/api/banners?placement=${placement}&pageSize=10`);
+export async function getBanners(placement: Banner["placement"], pageSize = 10): Promise<Banner[]> {
+  const result = await apiGetBodyPublic<{ data: Banner[] }>(`/api/banners?placement=${placement}&pageSize=${pageSize}`);
   return result.ok ? result.body.data : [];
 }
 

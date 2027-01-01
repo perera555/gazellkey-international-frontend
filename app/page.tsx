@@ -52,12 +52,14 @@ export default async function HomePage() {
     apiGetPublic<TravelPlaces>("/api/travel/places"), // country -> place lists for the search
   ]);
   // live numbers for the spotlight band
-  const [openJobs, fertilizer, worldClock, homeBanners] = await Promise.all([
+  const [openJobs, fertilizer, worldClock, homeBanners, backgrounds] = await Promise.all([
     apiGetPublic<{ country: string }[]>("/api/jobs/vacancies?view=public&pageSize=100"),
     apiGetBodyPublic<{ data: { price: number; currency: string }[] }>("/api/shop/catalogue?category=Fertilizer&sort=price-asc&pageSize=1"),
     getWorldClockData(), // live clocks + weather band under the hero
     getBanners("HOME_SLIDER"), // offers and ads from the admin
+    getBanners("HOME_BACKGROUND", 50), // photos for the hero, one a day
   ]);
+  const heroPhoto = homeHeroOfDay(backgrounds.flatMap((photo) => photo.image || []));
   const jobList = openJobs.ok ? openJobs.data : [];
   const fertilizerPrice = fertilizer.ok ? (fertilizer.body.data[0] ?? null) : null;
 
@@ -71,7 +73,9 @@ export default async function HomePage() {
       {/* Hero: photo of the day, title and the tabbed search panel */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
-          src={homeHeroOfDay()}
+          src={heroPhoto}
+          // uploaded photos were made web-size in the admin; only our own files go through the optimizer
+          unoptimized={!heroPhoto.startsWith("/images/")}
           alt=""
           fill
           preload

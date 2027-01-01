@@ -37,7 +37,7 @@ export default async function WishCards() {
   );
 }
 
-// Drawing for a wish without a picture: full moon, oil lamp or fireworks
+// Drawing for a wish without a picture: full moon, oil lamp, globe or fireworks
 function WishArt({ kind }: { kind: Wish["kind"] }) {
   return (
     <svg viewBox="0 0 120 120" className="h-36 w-36 text-gold-400" aria-hidden="true">
@@ -61,6 +61,13 @@ function WishArt({ kind }: { kind: Wish["kind"] }) {
           <path d="M18 70h84c-4 20-20 30-42 30S22 90 18 70Z" fill="currentColor" />
           <path d="M44 100h32l6 8H38Z" fill="currentColor" opacity="0.7" />
         </>
+      ) : kind == "WORLD" ? (
+        <g fill="none" stroke="currentColor" strokeWidth="2.5">
+          <circle cx="60" cy="60" r="50" fill="currentColor" stroke="none" opacity="0.12" />
+          <circle cx="60" cy="60" r="38" />
+          <ellipse cx="60" cy="60" rx="17" ry="38" />
+          <path d="M60 22v76M22 60h76M28 41h64M28 79h64" />
+        </g>
       ) : (
         <g stroke="currentColor" strokeWidth="3" strokeLinecap="round">
           {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (

@@ -5,7 +5,7 @@ import { apiGet } from "@/lib/api";
 // /api/wishes). The API returns only today's wishes (Sri Lanka date).
 export type Wish = {
   id: string;
-  kind: "NEW_YEAR" | "POYA" | "TAMIL" | "OTHER";
+  kind: "NEW_YEAR" | "POYA" | "TAMIL" | "WORLD" | "OTHER";
   title: string;
   message: string | null;
   titleSi: string | null;

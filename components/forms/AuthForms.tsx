@@ -143,9 +143,10 @@ export function RegisterForm({ next }: { next?: string }) {
       return;
     }
     toast.success("Your account is ready. Welcome to Gazellekey!");
-    // every new account gets a Blue membership card: show it, unless the
-    // customer signed up in the middle of something (a booking, an enquiry ...)
-    router.replace(next ? safeNext(next) : "/account/membership?welcome=1");
+    // every new account gets a Blue membership card: always show it first. Signed
+    // up in the middle of something (a booking ...)? The page has a Continue button.
+    const back = safeNext(next);
+    router.replace(`/account/membership?welcome=1${back == "/" ? "" : `&next=${encodeURIComponent(back)}`}`);
     router.refresh();
   }
 

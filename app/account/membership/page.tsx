@@ -4,7 +4,7 @@ import { AccountHeading } from "@/components/account/AccountTable";
 import MembershipCard, { CARD_NAMES, MembershipTier } from "@/components/account/MembershipCard";
 import ErrorNote from "@/components/site/ErrorNote";
 import { apiGetMine } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatDate, param } from "@/lib/format";
 import { requireCustomer } from "@/lib/session";
 
 export const metadata: Metadata = { title: "My membership" };
@@ -33,6 +33,9 @@ const REASON_TEXT: Record<string, string> = {
 
 export default async function MyMembershipPage({ searchParams }: PageProps<"/account/membership">) {
   const params = await searchParams;
+  // what the customer was doing when they signed up (only pages of this site)
+  const next = param(params.next);
+  const continueTo = next && /^\/(?![/\\])/.test(next) ? next : null;
   const [result, user] = await Promise.all([
     apiGetMine<MyMembership | null>("/api/me/membership", "/account/membership"),
     requireCustomer("/account/membership"),
@@ -67,9 +70,16 @@ export default async function MyMembershipPage({ searchParams }: PageProps<"/acc
       <AccountHeading title="My membership" text="Show your card at our office, or quote your card number when you book." />
 
       {params.welcome ? (
-        <p className="mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">
-          Welcome to Gazellekey membership, {member.memberName}! Here is your card.
-        </p>
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800" role="status">
+          <p>
+            Welcome to Gazellekey membership, {member.memberName}! Here is your card. You have {member.pointsBalance.toLocaleString()} points.
+          </p>
+          {continueTo ? (
+            <Link href={continueTo} className="btn-gold btn-sm">
+              Continue →
+            </Link>
+          ) : null}
+        </div>
       ) : null}
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,28rem)_1fr]">

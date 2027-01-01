@@ -7,7 +7,8 @@ import { Division } from "@/lib/types";
 export const HOME_HERO_IMAGE = "/images/hero-beach.jpg";
 
 // The home page's big background photo: a different one each day, changing at
-// midnight in Sri Lanka. Add a wide photo to the list to make the round longer.
+// midnight in Sri Lanka. Staff choose them in the admin (Website > Background
+// photos); these are used when there are none or the API cannot be reached.
 const HOME_HERO_PHOTOS = [
   HOME_HERO_IMAGE,
   "/images/travel-maldives.jpg",
@@ -18,9 +19,10 @@ const HOME_HERO_PHOTOS = [
   "/images/travel-thailand.jpg",
 ];
 
-export function homeHeroOfDay(now = new Date()) {
+export function homeHeroOfDay(staffPhotos: string[] = [], now = new Date()) {
+  const photos = staffPhotos.length > 0 ? staffPhotos : HOME_HERO_PHOTOS;
   const dayNumber = Date.parse(officeDay(now)) / 86_400_000;
-  return HOME_HERO_PHOTOS[dayNumber % HOME_HERO_PHOTOS.length];
+  return photos[dayNumber % photos.length];
 }
 
 export const DIVISION_IMAGES: Record<Division, string> = {
