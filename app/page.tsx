@@ -1,5 +1,7 @@
 import BannerSlider from "@/components/ads/BannerSlider";
 import { getBanners } from "@/lib/banners";
+import { Suspense } from "react";
+import WishCards from "@/components/site/WishCards";
 import Image from "next/image";
 import Link from "next/link";
 import BusinessShowcase from "@/components/site/BusinessShowcase";
@@ -66,6 +68,11 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* today's greeting card (New Year, Poya, Tamil festivals); the page does not wait for it */}
+      <Suspense fallback={null}>
+        <WishCards />
+      </Suspense>
+
       {/* Hero: beach photo, title and the tabbed search panel */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
