@@ -68,11 +68,6 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* today's greeting card (New Year, Poya, Tamil festivals); the page does not wait for it */}
-      <Suspense fallback={null}>
-        <WishCards />
-      </Suspense>
-
       {/* Hero: beach photo, title and the tabbed search panel */}
       <section className="relative isolate overflow-hidden bg-navy-950 text-white">
         <Image
@@ -108,6 +103,11 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* today's greeting card (New Year, Poya, Tamil festivals); the page does not wait for it */}
+      <Suspense fallback={null}>
+        <WishCards />
+      </Suspense>
 
       {/* Offers and paid ads from the admin (Ads & banners > Home page slider) */}
       <BannerSlider banners={homeBanners} />

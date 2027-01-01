@@ -1,6 +1,6 @@
 import { getTodaysWishes, Wish } from "@/lib/wishes";
 
-// Greeting cards at the top of the home page (admin: Website > Wishes): New
+// Greeting cards under the home page's main photo (admin: Website > Wishes): New
 // Year, Poya days, Tamil festivals ... Each shows on its own day only;
 // nothing on other days or when staff hide it.
 export default async function WishCards() {
