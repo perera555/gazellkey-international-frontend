@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { apiRequest } from "@/lib/api-client";
+import { OFFICE_TIME_ZONE } from "@/lib/format";
 
-export type GiftCard = { id: string; points: number; value: number; status: "REQUESTED" | "APPROVED" | "USED" | "REJECTED"; code: string | null };
+export type GiftCard = { id: string; points: number; value: number; status: "REQUESTED" | "APPROVED" | "USED" | "REJECTED"; code: string | null; expiresAt?: string | null };
 
 const STATUS: Record<GiftCard["status"], { text: string; style: string }> = {
   REQUESTED: { text: "Waiting for approval", style: "bg-amber-100 text-amber-900" },
@@ -13,6 +14,13 @@ const STATUS: Record<GiftCard["status"], { text: string; style: string }> = {
   USED: { text: "Used", style: "bg-slate-200 text-slate-700" },
   REJECTED: { text: "Not approved - no points taken", style: "bg-red-100 text-red-800" },
 };
+
+const EXPIRED = { text: "Expired", style: "bg-slate-200 text-slate-700" };
+const isExpired = (card: GiftCard) => card.status == "APPROVED" && card.expiresAt != null && new Date(card.expiresAt) < new Date();
+
+// the same day for every visitor, wherever they are
+const lastDay = (value: string) =>
+  new Date(value).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: OFFICE_TIME_ZONE });
 
 const number = (value: number) => value.toLocaleString("en-US");
 
@@ -42,7 +50,7 @@ export default function GiftCards({ levels, available, cards }: { levels: { poin
     <section className="mt-10">
       <h2 className="text-lg font-semibold text-navy-950">Gift cards</h2>
       <p className="mt-1 text-sm text-slate-600">
-        Use your points for a gift card. You can use <strong>{number(available)}</strong> points now. Points are taken off when our team approves.
+        Use your points for a gift card. You can use <strong>{number(available)}</strong> points now. Points are taken off when our team approves. Each gift card is valid for 12 months from that day.
       </p>
       {error ? <p role="alert" className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p> : null}
       <ul className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -81,11 +89,12 @@ export default function GiftCards({ levels, available, cards }: { levels: { poin
                 {card.code ? (
                   <p className="text-slate-600">
                     Code <strong className="font-mono text-navy-950">{card.code}</strong>
-                    {card.status == "APPROVED" ? " - give it to our team when you book or buy" : ""}
+                    {card.status == "APPROVED" && !isExpired(card) ? " - give it to our team when you book or buy" : ""}
                   </p>
                 ) : null}
+                {card.status == "APPROVED" && card.expiresAt ? <p className="text-xs text-slate-500">Valid until {lastDay(card.expiresAt)}</p> : null}
               </div>
-              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${STATUS[card.status].style}`}>{STATUS[card.status].text}</span>
+              <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${(isExpired(card) ? EXPIRED : STATUS[card.status]).style}`}>{(isExpired(card) ? EXPIRED : STATUS[card.status]).text}</span>
             </li>
           ))}
         </ul>
